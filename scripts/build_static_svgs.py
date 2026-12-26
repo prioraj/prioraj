@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate animated Voidborn HUD SVGs using Cinzel vector paths (display) + Inter/system sans (body)."""
+"""Generate spacious, naturally readable emerald-green Voidborn HUD SVGs using Cinzel vector paths."""
 
 import os
 import sys
@@ -19,106 +19,105 @@ c700 = VectorFont(os.path.join(FONT_DIR, "Cinzel-700.ttf"))
 
 def build_player_card():
     rows = [
-        ("CLASS", "Developer &amp; AI Researcher", "#e6edf3"),
-        ("SUBCLASS", "Artist  •  Gamer", "#e6edf3"),
-        ("FOCUS", "Computer Vision &amp; Digital Forensics", "#e6edf3"),
-        ("LOADOUT", "Python · PyTorch · C · JS · PHP", "#e6edf3"),
-        ("QUEST", "ForenFuse  &amp;  PrismNest", "#c4b5fd"),
+        ("CLASS", "Developer &amp; AI Researcher", "#ecfdf5"),
+        ("SUBCLASS", "Artist  •  Gamer", "#ecfdf5"),
+        ("FOCUS", "Computer Vision &amp; Forensics", "#ecfdf5"),
+        ("LOADOUT", "Python · PyTorch · C · JS · PHP", "#ecfdf5"),
+        ("QUEST", "ForenFuse  &amp;  PrismNest", "#6ee7b7"),
     ]
     stat_svg = []
     for idx, (k, v, col) in enumerate(rows):
-        y = 80 + idx * 26
-        stat_svg.append(c600.to_path(k, 540, y, 10.2, "#7d8590", letter_spacing=1.1))
-        stat_svg.append(f'<text x="634" y="{y}" fill="{col}" font-family="{UI_FONT}" font-size="12.8" font-weight="500">{v}</text>')
+        y = 104 + idx * 34
+        stat_svg.append(c600.to_path(k, 488, y, 12.2, "#86efac", letter_spacing=1.2))
+        stat_svg.append(
+            f'<text x="598" y="{y}" fill="{col}" font-family="{UI_FONT}" font-size="15.2" font-weight="500">{v}</text>'
+        )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="236" viewBox="0 0 900 236" role="img" aria-label="Prioraj Sinha — @prioraj // Voidborn Player Profile">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="306" viewBox="0 0 840 306" role="img" aria-label="Prioraj Sinha — @prioraj // Voidborn Player Profile">
   <defs>
     <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0a0e1a"/>
-      <stop offset="55%" stop-color="#0d1117"/>
-      <stop offset="100%" stop-color="#131129"/>
+      <stop offset="0%" stop-color="#070e0a"/>
+      <stop offset="55%" stop-color="#0a130e"/>
+      <stop offset="100%" stop-color="#0f2017"/>
     </linearGradient>
     <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.55"/>
-      <stop offset="50%" stop-color="#2a3354" stop-opacity="0.55"/>
-      <stop offset="100%" stop-color="#6e2cf4" stop-opacity="0.65"/>
+      <stop offset="0%" stop-color="#4ade80" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#1f3d2c" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0.7"/>
     </linearGradient>
     <radialGradient id="glowLeft" cx="12%" cy="18%" r="45%">
-      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#22c55e" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#22c55e" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="glowRight" cx="88%" cy="85%" r="45%">
-      <stop offset="0%" stop-color="#6e2cf4" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#6e2cf4" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
     </radialGradient>
-    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#8b949e" stroke-width="0.5" stroke-opacity="0.06"/>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#34d399" stroke-width="0.5" stroke-opacity="0.06"/>
     </pattern>
     <clipPath id="cardClip">
-      <path d="M 18 1 L 882 1 L 899 18 L 899 218 L 882 235 L 18 235 L 1 218 L 1 18 Z"/>
+      <path d="M 18 1 L 822 1 L 839 18 L 839 288 L 822 305 L 18 305 L 1 288 L 1 18 Z"/>
     </clipPath>
   </defs>
 
   <g clip-path="url(#cardClip)">
-    <rect width="900" height="236" fill="url(#cardBg)"/>
-    <rect width="900" height="236" fill="url(#grid)"/>
-    <rect width="900" height="236" fill="url(#glowLeft)"/>
-    <rect width="900" height="236" fill="url(#glowRight)"/>
+    <rect width="840" height="306" fill="url(#cardBg)"/>
+    <rect width="840" height="306" fill="url(#grid)"/>
+    <rect width="840" height="306" fill="url(#glowLeft)"/>
+    <rect width="840" height="306" fill="url(#glowRight)"/>
   </g>
-  <path d="M 18 1 L 882 1 L 899 18 L 899 218 L 882 235 L 18 235 L 1 218 L 1 18 Z" fill="none" stroke="url(#borderGrad)" stroke-width="1.4"/>
-  <path d="M 1 42 L 1 18 L 18 1 L 52 1" fill="none" stroke="#00e5ff" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M 899 194 L 899 218 L 882 235 L 848 235" fill="none" stroke="#6e2cf4" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M 18 1 L 822 1 L 839 18 L 839 288 L 822 305 L 18 305 L 1 288 L 1 18 Z" fill="none" stroke="url(#borderGrad)" stroke-width="1.5"/>
+  <path d="M 1 48 L 1 18 L 18 1 L 58 1" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 839 258 L 839 288 L 822 305 L 782 305" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>
 
-  <!-- Top bar -->
-  <polygon points="34,26 39,21 44,26 39,31" fill="#00e5ff"/>
-  {c700.to_path("PLAYER PROFILE", 53, 30, 11.5, "#00e5ff", letter_spacing=2.2)}
-  <circle cx="754" cy="26" r="4" fill="#3fb950">
-    <animate attributeName="opacity" values="1;0.5;1" dur="2.4s" repeatCount="indefinite"/>
+  <polygon points="32,31 38,25 44,31 38,37" fill="#4ade80"/>
+  {c700.to_path("PLAYER PROFILE", 55, 36, 14, "#4ade80", letter_spacing=2.2)}
+  <circle cx="670" cy="31" r="4.5" fill="#4ade80">
+    <animate attributeName="opacity" values="1;0.45;1" dur="2.4s" repeatCount="indefinite"/>
   </circle>
-  <circle cx="754" cy="26" r="4" fill="none" stroke="#3fb950" stroke-width="1.2">
-    <animate attributeName="r" values="4;10" dur="2.4s" repeatCount="indefinite"/>
+  <circle cx="670" cy="31" r="4.5" fill="none" stroke="#4ade80" stroke-width="1.3">
+    <animate attributeName="r" values="4.5;11" dur="2.4s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="0.7;0" dur="2.4s" repeatCount="indefinite"/>
   </circle>
-  <text x="768" y="30" fill="#9da7b3" font-family="{MONO_FONT}" font-size="10.8" letter-spacing="1.1">STATUS: ONLINE</text>
+  <text x="686" y="36" fill="#a7f3d0" font-family="{MONO_FONT}" font-size="13" letter-spacing="1">STATUS: ONLINE</text>
 
-  <line x1="30" y1="45" x2="870" y2="45" stroke="#2d3748" stroke-width="1" stroke-opacity="0.7"/>
+  <line x1="28" y1="56" x2="812" y2="56" stroke="#1f3d2c" stroke-width="1.2"/>
 
-  <!-- Left identity -->
-  {c700.to_path("PRIORAJ SINHA", 34, 93, 31, "#f0f6fc", letter_spacing=2.1)}
-  {c600.to_path("@PRIORAJ  //  VOIDBORN", 35, 118, 11.2, "#00e5ff", letter_spacing=1.6)}
-  <text x="35" y="146" fill="#9da7b3" font-family="{UI_FONT}" font-size="13.5">Building vision models, web apps, and dark-mode interfaces.</text>
+  {c700.to_path("PRIORAJ SINHA", 32, 114, 34, "#ecfdf5", letter_spacing=2.0)}
+  {c600.to_path("@PRIORAJ  //  VOIDBORN", 34, 144, 13.5, "#34d399", letter_spacing=1.6)}
+  <text x="34" y="180" fill="#cbd5e1" font-family="{UI_FONT}" font-size="15.5">Building vision models, web apps,</text>
+  <text x="34" y="203" fill="#cbd5e1" font-family="{UI_FONT}" font-size="15.5">and dark-mode interfaces.</text>
 
-  <g font-family="{UI_FONT}" font-size="10" font-weight="600" letter-spacing="0.9">
-    <rect x="34" y="164" width="114" height="24" rx="5" fill="#00e5ff" fill-opacity="0.1" stroke="#00e5ff" stroke-opacity="0.45" stroke-width="1"/>
-    <text x="91" y="179.5" text-anchor="middle" fill="#67e8f9">CSE STUDENT</text>
+  <g font-family="{UI_FONT}" font-size="12" font-weight="600" letter-spacing="0.8">
+    <rect x="32" y="220" width="128" height="30" rx="6" fill="#22c55e" fill-opacity="0.12" stroke="#4ade80" stroke-opacity="0.5" stroke-width="1"/>
+    <text x="96" y="239.5" text-anchor="middle" fill="#86efac">CSE STUDENT</text>
 
-    <rect x="157" y="164" width="120" height="24" rx="5" fill="#6e2cf4" fill-opacity="0.16" stroke="#6e2cf4" stroke-opacity="0.55" stroke-width="1"/>
-    <text x="217" y="179.5" text-anchor="middle" fill="#c4b5fd">AI / CV &amp; WEB</text>
+    <rect x="169" y="220" width="132" height="30" rx="6" fill="#10b981" fill-opacity="0.14" stroke="#34d399" stroke-opacity="0.5" stroke-width="1"/>
+    <text x="235" y="239.5" text-anchor="middle" fill="#6ee7b7">AI / CV &amp; WEB</text>
 
-    <rect x="286" y="164" width="134" height="24" rx="5" fill="#38bdf8" fill-opacity="0.1" stroke="#818cf8" stroke-opacity="0.45" stroke-width="1"/>
-    <text x="353" y="179.5" text-anchor="middle" fill="#a5b4fc">ARTIST • GAMER</text>
+    <rect x="310" y="220" width="146" height="30" rx="6" fill="#059669" fill-opacity="0.16" stroke="#2dd4bf" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="383" y="239.5" text-anchor="middle" fill="#99f6e4">ARTIST • GAMER</text>
   </g>
 
-  <line x1="514" y1="62" x2="514" y2="192" stroke="#2d3748" stroke-width="1" stroke-opacity="0.7" stroke-dasharray="3 4"/>
+  <line x1="468" y1="74" x2="468" y2="250" stroke="#1f3d2c" stroke-width="1.2" stroke-dasharray="4 5"/>
 
-  <!-- Right stats -->
   {''.join(stat_svg)}
 
-  <!-- Footer -->
-  <line x1="30" y1="204" x2="870" y2="204" stroke="#2d3748" stroke-width="1" stroke-opacity="0.5"/>
-  <text x="34" y="222" fill="#6e7681" font-family="{MONO_FONT}" font-size="9.8" letter-spacing="1">UID: 235229556  //  REGION: GITHUB  //  MODE: BUILD &amp; EXPLORE</text>
+  <line x1="28" y1="266" x2="812" y2="266" stroke="#1f3d2c" stroke-width="1"/>
+  <text x="32" y="288" fill="#6b8f7a" font-family="{MONO_FONT}" font-size="12" letter-spacing="0.8">UID: 235229556  //  REGION: GITHUB  //  MODE: BUILD &amp; EXPLORE</text>
 
-  <g transform="translate(808,214)">
-    <rect x="0" y="0" width="12" height="5" rx="1" fill="#00e5ff">
+  <g transform="translate(744,279)">
+    <rect x="0" y="0" width="14" height="6" rx="1.5" fill="#4ade80">
       <animate attributeName="opacity" values="1;0.35;1" dur="2.8s" begin="0s" repeatCount="indefinite"/>
     </rect>
-    <rect x="16" y="0" width="12" height="5" rx="1" fill="#00e5ff" fill-opacity="0.75">
+    <rect x="18" y="0" width="14" height="6" rx="1.5" fill="#34d399" fill-opacity="0.85">
       <animate attributeName="opacity" values="0.85;0.25;0.85" dur="2.8s" begin="0.35s" repeatCount="indefinite"/>
     </rect>
-    <rect x="32" y="0" width="12" height="5" rx="1" fill="#6e2cf4" fill-opacity="0.9">
+    <rect x="36" y="0" width="14" height="6" rx="1.5" fill="#10b981" fill-opacity="0.9">
       <animate attributeName="opacity" values="0.95;0.3;0.95" dur="2.8s" begin="0.7s" repeatCount="indefinite"/>
     </rect>
-    <rect x="48" y="0" width="12" height="5" rx="1" fill="#6e2cf4" fill-opacity="0.45">
+    <rect x="54" y="0" width="14" height="6" rx="1.5" fill="#059669" fill-opacity="0.6">
       <animate attributeName="opacity" values="0.65;0.18;0.65" dur="2.8s" begin="1.05s" repeatCount="indefinite"/>
     </rect>
   </g>
@@ -128,106 +127,106 @@ def build_player_card():
 
 def build_quest(is_ff):
     title = "FORENFUSE" if is_ff else "PRISMNEST"
-    tag = "QUEST 01 // AI RESEARCH" if is_ff else "QUEST 02 // WEB APP"
+    tag = "QUEST 01 // RESEARCH" if is_ff else "QUEST 02 // WEB APP"
     badge = "PRIVATE" if is_ff else "PUBLIC"
-    accent = "#a78bfa" if is_ff else "#00e5ff"
-    top_stroke = "#8b5cf6" if is_ff else "#00e5ff"
-    bg_a = "#0d1020" if is_ff else "#09111f"
-    bg_b = "#14102b" if is_ff else "#0f1526"
-    bcol = "#6e2cf4" if is_ff else "#3fb950"
-    btxt = "#c4b5fd" if is_ff else "#7ee787"
+    accent = "#34d399" if is_ff else "#4ade80"
+    top_stroke = "#10b981" if is_ff else "#4ade80"
+    bg_a = "#08120c" if is_ff else "#070f0b"
+    bg_b = "#0f2017" if is_ff else "#0d1f15"
+    bcol = "#10b981" if is_ff else "#22c55e"
+    btxt = "#a7f3d0" if is_ff else "#bbf7d0"
     delay = "0s" if is_ff else "1.2s"
-    l1 = "Multi-branch feature fusion for image manipulation" if is_ff else "Creative social feed platform built for artists"
-    l2 = "detection, pixel localization &amp; boundary prediction." if is_ff else "with Explore &amp; Following feeds, profiles &amp; auth."
-    stack = "PyTorch  ·  ConvNeXtV2  ·  SwinV2  ·  DINOv2  ·  XAI" if is_ff else "PHP  ·  JavaScript  ·  HTML / CSS  ·  Firebase"
+    l1 = "Multi-branch feature fusion for image" if is_ff else "Creative social feed platform built"
+    l2 = "manipulation detection &amp; localization." if is_ff else "for artists with feeds, profiles &amp; auth."
+    stack = "PyTorch · ConvNeXtV2 · SwinV2 · DINOv2" if is_ff else "PHP · JavaScript · HTML/CSS · Firebase"
     pills = (
         [
-            (22, 90, "89.4% ACC", "#00e5ff", "#67e8f9"),
-            (119, 90, "96.1% AUC", "#6e2cf4", "#c4b5fd"),
-            (216, 90, "41.8% IoU", "#38bdf8", "#7dd3fc"),
+            (24, 108, "89.4% ACC", "#4ade80", "#86efac"),
+            (140, 108, "96.1% AUC", "#10b981", "#6ee7b7"),
+            (256, 108, "41.8% IoU", "#2dd4bf", "#99f6e4"),
         ]
         if is_ff
         else [
-            (22, 102, "SOCIAL FEED", "#00e5ff", "#67e8f9"),
-            (131, 86, "PROFILES", "#6e2cf4", "#c4b5fd"),
-            (224, 114, "OPEN SOURCE ↗", "#38bdf8", "#7dd3fc"),
+            (24, 118, "SOCIAL FEED", "#4ade80", "#86efac"),
+            (150, 102, "PROFILES", "#10b981", "#6ee7b7"),
+            (260, 126, "OPEN SRC ↗", "#2dd4bf", "#99f6e4"),
         ]
     )
     pill_svgs = []
     for px, pw, pt, pbg, pfg in pills:
         pill_svgs.append(
-            f'<rect x="{px}" y="128" width="{pw}" height="22" rx="4" fill="{pbg}" fill-opacity="0.11" stroke="{pbg}" stroke-opacity="0.38" stroke-width="0.9"/>'
-            f'<text x="{px + pw / 2}" y="142.5" text-anchor="middle" fill="{pfg}" font-family="{MONO_FONT}" font-size="9.8" font-weight="600">{pt}</text>'
+            f'<rect x="{px}" y="178" width="{pw}" height="30" rx="5" fill="{pbg}" fill-opacity="0.12" stroke="{pbg}" stroke-opacity="0.45" stroke-width="1"/>'
+            f'<text x="{px + pw / 2}" y="198" text-anchor="middle" fill="{pfg}" font-family="{MONO_FONT}" font-size="12" font-weight="600">{pt}</text>'
         )
-    extra = f'<text x="315" y="142.5" fill="#6e7681" font-family="{MONO_FONT}" font-size="9.5">CASIA v2</text>' if is_ff else ""
+    sub_note = f'<text x="386" y="198" text-anchor="end" fill="#6b8f7a" font-family="{MONO_FONT}" font-size="10.5"></text>'
     aria = "ForenFuse — Private AI Research Quest Card" if is_ff else "PrismNest — Open Source Web App Quest Card"
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="436" height="196" viewBox="0 0 436 196" role="img" aria-label="{aria}">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="412" height="270" viewBox="0 0 412 270" role="img" aria-label="{aria}">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="{bg_a}"/>
       <stop offset="100%" stop-color="{bg_b}"/>
     </linearGradient>
     <linearGradient id="bd" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{top_stroke}" stop-opacity="0.68"/>
-      <stop offset="55%" stop-color="#2a3354" stop-opacity="0.5"/>
-      <stop offset="100%" stop-color="#6e2cf4" stop-opacity="0.45"/>
+      <stop offset="0%" stop-color="{top_stroke}" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#1f3d2c" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#22c55e" stop-opacity="0.45"/>
     </linearGradient>
     <radialGradient id="gl" cx="{'15%' if is_ff else '85%'}" cy="15%" r="55%">
       <stop offset="0%" stop-color="{top_stroke}" stop-opacity="0.2"/>
       <stop offset="100%" stop-color="{top_stroke}" stop-opacity="0"/>
     </radialGradient>
     <clipPath id="cl">
-      <path d="M 14 1 L 422 1 L 435 14 L 435 182 L 422 195 L 14 195 L 1 182 L 1 14 Z"/>
+      <path d="M 14 1 L 398 1 L 411 14 L 411 256 L 398 269 L 14 269 L 1 256 L 1 14 Z"/>
     </clipPath>
   </defs>
 
   <g clip-path="url(#cl)">
-    <rect width="436" height="196" fill="url(#bg)"/>
-    <rect width="436" height="196" fill="url(#gl)"/>
+    <rect width="412" height="270" fill="url(#bg)"/>
+    <rect width="412" height="270" fill="url(#gl)"/>
   </g>
-  <path d="M 14 1 L 422 1 L 435 14 L 435 182 L 422 195 L 14 195 L 1 182 L 1 14 Z" fill="none" stroke="url(#bd)" stroke-width="1.3"/>
-  <path d="M 1 32 L 1 14 L 14 1 L 36 1" fill="none" stroke="{top_stroke}" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 14 1 L 398 1 L 411 14 L 411 256 L 398 269 L 14 269 L 1 256 L 1 14 Z" fill="none" stroke="url(#bd)" stroke-width="1.4"/>
+  <path d="M 1 36 L 1 14 L 14 1 L 42 1" fill="none" stroke="{top_stroke}" stroke-width="2.2" stroke-linecap="round"/>
 
-  <polygon points="22,24 26,20 30,24 26,28" fill="{accent}">
+  <polygon points="24,29 29,24 34,29 29,34" fill="{accent}">
     <animate attributeName="opacity" values="1;0.35;1" dur="3s" begin="{delay}" repeatCount="indefinite"/>
   </polygon>
-  {c700.to_path(tag, 37, 28, 10, accent, letter_spacing=1.5)}
+  {c700.to_path(tag, 42, 34, 12.2, accent, letter_spacing=1.3)}
 
-  <rect x="348" y="14" width="66" height="20" rx="4" fill="{bcol}" fill-opacity="0.16" stroke="{bcol}" stroke-opacity="0.5" stroke-width="1"/>
-  <text x="381" y="27.5" text-anchor="middle" fill="{btxt}" font-family="{MONO_FONT}" font-size="9.5" font-weight="700" letter-spacing="1">{badge}</text>
+  <rect x="308" y="16" width="80" height="26" rx="5" fill="{bcol}" fill-opacity="0.18" stroke="{bcol}" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="348" y="33.5" text-anchor="middle" fill="{btxt}" font-family="{MONO_FONT}" font-size="11.5" font-weight="700" letter-spacing="0.8">{badge}</text>
 
-  <line x1="22" y1="42" x2="414" y2="42" stroke="#2d3748" stroke-opacity="0.65" stroke-width="1"/>
+  <line x1="24" y1="54" x2="388" y2="54" stroke="#1f3d2c" stroke-width="1.2"/>
 
-  {c700.to_path(title, 22, 74, 21.5, "#f0f6fc", letter_spacing=1.8)}
-  <g fill="#9da7b3" font-family="{UI_FONT}" font-size="12.5">
-    <text x="22" y="96">{l1}</text>
-    <text x="22" y="114">{l2}</text>
+  {c700.to_path(title, 24, 96, 26, "#ecfdf5", letter_spacing=1.8)}
+  <g fill="#cbd5e1" font-family="{UI_FONT}" font-size="15.5">
+    <text x="24" y="130">{l1}</text>
+    <text x="24" y="155">{l2}</text>
   </g>
 
   {''.join(pill_svgs)}
-  {extra}
+  {sub_note}
 
-  <line x1="22" y1="162" x2="414" y2="162" stroke="#2d3748" stroke-opacity="0.5" stroke-width="1"/>
-  <text x="22" y="180" fill="#8b949e" font-family="{MONO_FONT}" font-size="10" letter-spacing="0.4">{stack}</text>
+  <line x1="24" y1="226" x2="388" y2="226" stroke="#1f3d2c" stroke-width="1"/>
+  <text x="24" y="250" fill="#86efac" fill-opacity="0.85" font-family="{MONO_FONT}" font-size="12.2" letter-spacing="0.3">{stack}</text>
 </svg>
 """
 
 
-def build_heading(text, accent="#00e5ff"):
-    w = c700.measure(text, 14.5, 2.8)
-    lx = 26 + w + 16
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="28" viewBox="0 0 900 28" role="img" aria-label="{text}">
+def build_heading(text, accent="#4ade80"):
+    w = c700.measure(text, 18.5, 3.0)
+    lx = 34 + w + 18
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="36" viewBox="0 0 840 36" role="img" aria-label="{text}">
   <defs>
     <linearGradient id="hg" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{accent}" stop-opacity="0.65"/>
-      <stop offset="45%" stop-color="#2a3354" stop-opacity="0.65"/>
-      <stop offset="100%" stop-color="#2a3354" stop-opacity="0"/>
+      <stop offset="0%" stop-color="{accent}" stop-opacity="0.75"/>
+      <stop offset="45%" stop-color="#1f3d2c" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#1f3d2c" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <polygon points="4,14 10,8 16,14 10,20" fill="{accent}"/>
-  {c700.to_path(text, 26, 19.5, 14.5, "#e6edf3", letter_spacing=2.8)}
-  <rect x="{lx:.1f}" y="13.5" width="{900 - lx:.1f}" height="1" fill="url(#hg)"/>
+  <polygon points="4,18 12,10 20,18 12,26" fill="{accent}"/>
+  {c700.to_path(text, 34, 24.5, 18.5, "#ecfdf5", letter_spacing=3.0)}
+  <rect x="{lx:.1f}" y="17.5" width="{840 - lx:.1f}" height="1.4" fill="url(#hg)"/>
 </svg>
 """
 
@@ -238,10 +237,10 @@ def main():
         "player-card.svg": build_player_card(),
         "quest-forenfuse.svg": build_quest(True),
         "quest-prismnest.svg": build_quest(False),
-        "heading-loadout.svg": build_heading("LOADOUT", "#00e5ff"),
-        "heading-builds.svg": build_heading("ACTIVE BUILDS", "#a78bfa"),
-        "heading-stats.svg": build_heading("SERVER STATS", "#00e5ff"),
-        "heading-comms.svg": build_heading("COMMS", "#a78bfa"),
+        "heading-loadout.svg": build_heading("LOADOUT", "#4ade80"),
+        "heading-builds.svg": build_heading("ACTIVE BUILDS", "#34d399"),
+        "heading-stats.svg": build_heading("SERVER STATS", "#4ade80"),
+        "heading-comms.svg": build_heading("COMMS", "#34d399"),
     }
     for name, content in files.items():
         path = os.path.join(OUT_DIR, name)

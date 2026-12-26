@@ -11,13 +11,13 @@
 </div>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/prioraj-sinha/"><img src="assets/badge-linkedin.svg" height="28" alt="LinkedIn" /></a>
+  <a href="https://www.linkedin.com/in/prioraj-sinha/"><img src="assets/badge-linkedin.svg" height="32" alt="LinkedIn" /></a>
   &nbsp;
-  <a href="mailto:prxvoidborn@gmail.com"><img src="https://img.shields.io/badge/Email-prxvoidborn%40gmail.com-0d1117?style=for-the-badge&logo=gmail&logoColor=00e5ff&labelColor=131129" alt="Email Prioraj" /></a>
+  <a href="mailto:prxvoidborn@gmail.com"><img src="https://img.shields.io/badge/Email-prxvoidborn%40gmail.com-070f0b?style=for-the-badge&logo=gmail&logoColor=4ade80&labelColor=0f2419" height="32" alt="Email Prioraj" /></a>
   &nbsp;
-  <a href="https://discord.com/users/1058604519593877586"><img src="https://img.shields.io/badge/Discord-Profile-0d1117?style=for-the-badge&logo=discord&logoColor=c4b5fd&labelColor=131129" alt="Discord" /></a>
+  <a href="https://discord.com/users/1058604519593877586"><img src="https://img.shields.io/badge/Discord-Profile-070f0b?style=for-the-badge&logo=discord&logoColor=6ee7b7&labelColor=0f2419" height="32" alt="Discord" /></a>
   &nbsp;
-  <a href="https://steamcommunity.com/profiles/76561199439836956/"><img src="https://img.shields.io/badge/Steam-Warlock-0d1117?style=for-the-badge&logo=steam&logoColor=00e5ff&labelColor=131129" alt="Steam — Warlock" /></a>
+  <a href="https://steamcommunity.com/profiles/76561199439836956/"><img src="https://img.shields.io/badge/Steam-Warlock-070f0b?style=for-the-badge&logo=steam&logoColor=4ade80&labelColor=0f2419" height="32" alt="Steam — Warlock" /></a>
 </p>
 
 <br>
@@ -55,7 +55,7 @@
 </p>
 
 <p align="center">
-  <sub>Also public: <a href="https://github.com/prioraj/Computer-Graphics-Labs"><code>Computer-Graphics-Labs</code></a> — 2D/3D transformations, Bresenham &amp; Midpoint rasterization notebooks.</sub>
+  <sub>Also public: <a href="https://github.com/prioraj/Computer-Graphics-Labs"><code>Computer-Graphics-Labs</code></a> — executed Jupyter notebooks with inline diagrams &amp; OpenGL C++ labs.</sub>
 </p>
 
 <br>
@@ -82,17 +82,17 @@
 </p>
 
 <div align="center">
-  <a href="https://www.linkedin.com/in/prioraj-sinha/"><img width="32" height="32" src="assets/icon-linkedin.svg" alt="LinkedIn" /></a>
+  <a href="https://www.linkedin.com/in/prioraj-sinha/"><img width="36" height="36" src="assets/icon-linkedin.svg" alt="LinkedIn" /></a>
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/prioraj"><img width="32" height="32" src="https://cdn.simpleicons.org/github/c4b5fd" alt="GitHub" /></a>
+  <a href="https://github.com/prioraj"><img width="36" height="36" src="https://cdn.simpleicons.org/github/6ee7b7" alt="GitHub" /></a>
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="mailto:prxvoidborn@gmail.com"><img width="32" height="32" src="https://cdn.simpleicons.org/gmail/00e5ff" alt="Gmail" /></a>
+  <a href="mailto:prxvoidborn@gmail.com"><img width="36" height="36" src="https://cdn.simpleicons.org/gmail/4ade80" alt="Gmail" /></a>
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://discord.com/users/1058604519593877586"><img width="32" height="32" src="https://cdn.simpleicons.org/discord/6e2cf4" alt="Discord" /></a>
+  <a href="https://discord.com/users/1058604519593877586"><img width="36" height="36" src="https://cdn.simpleicons.org/discord/10b981" alt="Discord" /></a>
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://steamcommunity.com/profiles/76561199439836956/"><img width="32" height="32" src="https://cdn.simpleicons.org/steam/00e5ff" alt="Steam" /></a>
+  <a href="https://steamcommunity.com/profiles/76561199439836956/"><img width="36" height="36" src="https://cdn.simpleicons.org/steam/4ade80" alt="Steam" /></a>
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://www.facebook.com/UV.Prioraj"><img width="32" height="32" src="https://cdn.simpleicons.org/facebook/6e2cf4" alt="Facebook" /></a>
+  <a href="https://www.facebook.com/UV.Prioraj"><img width="36" height="36" src="https://cdn.simpleicons.org/facebook/10b981" alt="Facebook" /></a>
 </div>
 
 <p align="center"><sub><code>// powered by coffee, late-night builds &amp; boss fights</code></sub></p>

@@ -1,47 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="18" viewBox="0 0 900 18" role="img" aria-label="HUD divider">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="22" viewBox="0 0 840 22" role="img" aria-label="HUD divider">
   <defs>
     <linearGradient id="leftLine" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0"/>
-      <stop offset="65%" stop-color="#00e5ff" stop-opacity="0.75"/>
-      <stop offset="100%" stop-color="#6e2cf4" stop-opacity="1"/>
+      <stop offset="0%" stop-color="#4ade80" stop-opacity="0"/>
+      <stop offset="65%" stop-color="#34d399" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="1"/>
     </linearGradient>
     <linearGradient id="rightLine" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#6e2cf4" stop-opacity="1"/>
-      <stop offset="35%" stop-color="#00e5ff" stop-opacity="0.75"/>
-      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#10b981" stop-opacity="1"/>
+      <stop offset="35%" stop-color="#34d399" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#4ade80" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="pulseLeft" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#00e5ff" stop-opacity="1"/>
-      <stop offset="100%" stop-color="#c4b5fd" stop-opacity="0"/>
+    <linearGradient id="pulseGreen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4ade80" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#86efac" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="nodeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00e5ff"/>
-      <stop offset="100%" stop-color="#6e2cf4"/>
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="100%" stop-color="#10b981"/>
     </linearGradient>
-    <clipPath id="clipLeft"><rect x="0" y="6" width="434" height="6"/></clipPath>
-    <clipPath id="clipRight"><rect x="466" y="6" width="434" height="6"/></clipPath>
+    <clipPath id="clipLeft"><rect x="0" y="8" width="402" height="6"/></clipPath>
+    <clipPath id="clipRight"><rect x="438" y="8" width="402" height="6"/></clipPath>
   </defs>
-  <rect x="0" y="8" width="434" height="1.5" rx="1" fill="url(#leftLine)"/>
-  <rect x="466" y="8" width="434" height="1.5" rx="1" fill="url(#rightLine)"/>
+  <rect x="0" y="10" width="402" height="1.8" rx="1" fill="url(#leftLine)"/>
+  <rect x="438" y="10" width="402" height="1.8" rx="1" fill="url(#rightLine)"/>
 
-  <!-- Symmetrical energy pulses traveling outward from center diamond -->
   <g clip-path="url(#clipLeft)">
-    <rect x="434" y="7.5" width="70" height="2.5" rx="1.2" fill="url(#pulseLeft)">
-      <animate attributeName="x" values="434;-80" dur="3.8s" repeatCount="indefinite"/>
+    <rect x="402" y="9.5" width="70" height="2.8" rx="1.4" fill="url(#pulseGreen)">
+      <animate attributeName="x" values="402;-80" dur="3.8s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0;0.95;0.75;0" dur="3.8s" repeatCount="indefinite"/>
     </rect>
   </g>
   <g clip-path="url(#clipRight)">
-    <rect x="396" y="7.5" width="70" height="2.5" rx="1.2" fill="url(#pulseLeft)">
-      <animate attributeName="x" values="396;900" dur="3.8s" repeatCount="indefinite"/>
+    <rect x="368" y="9.5" width="70" height="2.8" rx="1.4" fill="url(#pulseGreen)">
+      <animate attributeName="x" values="368;840" dur="3.8s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0;0.95;0.75;0" dur="3.8s" repeatCount="indefinite"/>
     </rect>
   </g>
 
-  <polygon points="450,2 457,9 450,16 443,9" fill="#0d1117" stroke="url(#nodeGrad)" stroke-width="1.6"/>
-  <circle cx="450" cy="9" r="2" fill="#00e5ff">
-    <animate attributeName="r" values="1.6;2.8;1.6" dur="2.6s" repeatCount="indefinite"/>
+  <polygon points="420,3 428,11 420,19 412,11" fill="#070e0a" stroke="url(#nodeGrad)" stroke-width="1.8"/>
+  <circle cx="420" cy="11" r="2.4" fill="#4ade80">
+    <animate attributeName="r" values="1.8;3.2;1.8" dur="2.6s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="0.7;1;0.7" dur="2.6s" repeatCount="indefinite"/>
   </circle>
 </svg>
