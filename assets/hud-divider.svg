@@ -1,23 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="22" viewBox="0 0 840 22" role="img" aria-label="HUD divider">
   <defs>
     <linearGradient id="leftLine" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#4ade80" stop-opacity="0"/>
-      <stop offset="65%" stop-color="#34d399" stop-opacity="0.75"/>
-      <stop offset="100%" stop-color="#10b981" stop-opacity="1"/>
+      <stop offset="0%" stop-color="#00ff66" stop-opacity="0"/>
+      <stop offset="65%" stop-color="#22e56b" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#12b854" stop-opacity="1"/>
     </linearGradient>
     <linearGradient id="rightLine" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#10b981" stop-opacity="1"/>
-      <stop offset="35%" stop-color="#34d399" stop-opacity="0.75"/>
-      <stop offset="100%" stop-color="#4ade80" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#12b854" stop-opacity="1"/>
+      <stop offset="35%" stop-color="#22e56b" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#00ff66" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="pulseGreen" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#4ade80" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#86efac" stop-opacity="1"/>
-      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#00ff66" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#72f29c" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#12b854" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="nodeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#4ade80"/>
-      <stop offset="100%" stop-color="#10b981"/>
+      <stop offset="0%" stop-color="#00ff66"/>
+      <stop offset="100%" stop-color="#12b854"/>
     </linearGradient>
     <clipPath id="clipLeft"><rect x="0" y="8" width="402" height="6"/></clipPath>
     <clipPath id="clipRight"><rect x="438" y="8" width="402" height="6"/></clipPath>
@@ -38,8 +38,8 @@
     </rect>
   </g>
 
-  <polygon points="420,3 428,11 420,19 412,11" fill="#070e0a" stroke="url(#nodeGrad)" stroke-width="1.8"/>
-  <circle cx="420" cy="11" r="2.4" fill="#4ade80">
+  <polygon points="420,3 428,11 420,19 412,11" fill="#070908" stroke="url(#nodeGrad)" stroke-width="1.8"/>
+  <circle cx="420" cy="11" r="2.4" fill="#00ff66">
     <animate attributeName="r" values="1.8;3.2;1.8" dur="2.6s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="0.7;1;0.7" dur="2.6s" repeatCount="indefinite"/>
   </circle>
