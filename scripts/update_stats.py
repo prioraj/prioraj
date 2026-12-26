@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate refined Viper HUD stats & activity SVGs with hex mesh & spline-eased motion."""
+"""Generate clean Viper HUD stats & activity SVGs with spline-eased motion (no hex clutter on data cards)."""
 
 from datetime import datetime, timezone
 import json
@@ -19,11 +19,6 @@ UI_FONT = "'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,
 MONO_FONT = "'Cascadia Code','JetBrains Mono',Consolas,ui-monospace,SFMono-Regular,Menlo,monospace"
 EASE = 'calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"'
 EASE_SWEEP = 'calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1"'
-
-HEX_PATTERN = """<pattern id="viperHex" width="60" height="34.64" patternUnits="userSpaceOnUse">
-      <path d="M 10 0 L 30 0 L 40 17.32 L 30 34.64 L 10 34.64 L 0 17.32 Z M 40 17.32 L 60 17.32 M 60 17.32 L 70 0 M 60 17.32 L 70 34.64"
-            fill="none" stroke="#00ff66" stroke-width="1.1" stroke-opacity="0.68"/>
-    </pattern>"""
 
 USERNAME = os.environ.get("GH_USERNAME", "prioraj")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
@@ -196,26 +191,12 @@ def render_server_stats(stats, updated_str):
       <stop offset="0%" stop-color="#00ff66" stop-opacity="0.65"/>
       <stop offset="100%" stop-color="#12b854" stop-opacity="0.55"/>
     </linearGradient>
-    <radialGradient id="hxMaskSSGrad" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
-      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.65"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-    </radialGradient>
-    <mask id="hxMaskSS">
-      <rect width="412" height="270" fill="#000000"/>
-      <circle cx="500" cy="-70" r="200" fill="url(#hxMaskSSGrad)">
-        <animate attributeName="cx" values="500;-90;-90" keyTimes="0;0.58;1" dur="8.0s" begin="0.6s" calcMode="spline" keySplines="0.42 0 0.58 1;0 0 1 1" repeatCount="indefinite"/>
-        <animate attributeName="cy" values="-70;340;340" keyTimes="0;0.58;1" dur="8.0s" begin="0.6s" calcMode="spline" keySplines="0.42 0 0.58 1;0 0 1 1" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.1;0.48;0.6;1" dur="8.0s" begin="0.6s" repeatCount="indefinite"/>
-      </circle>
-    </mask>
     <clipPath id="clSS">
       <path d="M 14 1 L 398 1 L 411 14 L 411 256 L 398 269 L 14 269 L 1 256 L 1 14 Z"/>
     </clipPath>
   </defs>
   <g clip-path="url(#clSS)">
     <rect width="412" height="270" fill="url(#bgSS)"/>
-    <rect width="412" height="270" fill="url(#viperHex)" mask="url(#hxMaskSS)"/>
   </g>
   <path d="M 14 1 L 398 1 L 411 14 L 411 256 L 398 269 L 14 269 L 1 256 L 1 14 Z" fill="none" stroke="url(#bdSS)" stroke-width="1.4"/>
   <path d="M 1 36 L 1 14 L 14 1 L 42 1" fill="none" stroke="#00ff66" stroke-width="2.2" stroke-linecap="round">
@@ -303,19 +284,6 @@ def render_top_langs(stats, updated_str):
       <stop offset="50%" stop-color="#ffffff" stop-opacity="0.38"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
-    <radialGradient id="hxMaskTLGrad" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
-      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.65"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-    </radialGradient>
-    <mask id="hxMaskTL">
-      <rect width="412" height="270" fill="#000000"/>
-      <circle cx="-90" cy="340" r="200" fill="url(#hxMaskTLGrad)">
-        <animate attributeName="cx" values="-90;500;500" keyTimes="0;0.58;1" dur="8.0s" begin="3.4s" calcMode="spline" keySplines="0.42 0 0.58 1;0 0 1 1" repeatCount="indefinite"/>
-        <animate attributeName="cy" values="340;-70;-70" keyTimes="0;0.58;1" dur="8.0s" begin="3.4s" calcMode="spline" keySplines="0.42 0 0.58 1;0 0 1 1" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.1;0.48;0.6;1" dur="8.0s" begin="3.4s" repeatCount="indefinite"/>
-      </circle>
-    </mask>
     <clipPath id="clTL">
       <path d="M 14 1 L 398 1 L 411 14 L 411 256 L 398 269 L 14 269 L 1 256 L 1 14 Z"/>
     </clipPath>
@@ -325,7 +293,6 @@ def render_top_langs(stats, updated_str):
   </defs>
   <g clip-path="url(#clTL)">
     <rect width="412" height="270" fill="url(#bgTL)"/>
-    <rect width="412" height="270" fill="url(#viperHex)" mask="url(#hxMaskTL)"/>
   </g>
   <path d="M 14 1 L 398 1 L 411 14 L 411 256 L 398 269 L 14 269 L 1 256 L 1 14 Z" fill="none" stroke="url(#bdTL)" stroke-width="1.4"/>
   <path d="M 1 36 L 1 14 L 14 1 L 42 1" fill="none" stroke="#12b854" stroke-width="2.2" stroke-linecap="round">

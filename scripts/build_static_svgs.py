@@ -20,7 +20,7 @@ c700 = VectorFont(os.path.join(FONT_DIR, "Cinzel-700.ttf"))
 
 HEX_PATTERN = """<pattern id="viperHex" width="60" height="34.64" patternUnits="userSpaceOnUse">
       <path d="M 10 0 L 30 0 L 40 17.32 L 30 34.64 L 10 34.64 L 0 17.32 Z M 40 17.32 L 60 17.32 M 60 17.32 L 70 0 M 60 17.32 L 70 34.64"
-            fill="none" stroke="#00ff66" stroke-width="1.1" stroke-opacity="0.68"/>
+            fill="none" stroke="#00ff66" stroke-width="1.05" stroke-opacity="0.58"/>
     </pattern>"""
 
 
@@ -60,17 +60,18 @@ def build_player_card():
       <stop offset="0%" stop-color="#12b854" stop-opacity="0.2"/>
       <stop offset="100%" stop-color="#12b854" stop-opacity="0"/>
     </radialGradient>
+    {HEX_PATTERN}
     <radialGradient id="hexMaskGrad" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
-      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.65"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.6"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
     <mask id="hexMask">
       <rect width="840" height="306" fill="#000000"/>
       <circle cx="-120" cy="-60" r="290" fill="url(#hexMaskGrad)">
-        <animate attributeName="cx" values="-120;960;960" keyTimes="0;0.58;1" dur="7.5s" begin="0s" calcMode="spline" keySplines="0.42 0 0.58 1;0 0 1 1" repeatCount="indefinite"/>
-        <animate attributeName="cy" values="-60;370;370" keyTimes="0;0.58;1" dur="7.5s" begin="0s" calcMode="spline" keySplines="0.42 0 0.58 1;0 0 1 1" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.1;0.48;0.6;1" dur="7.5s" begin="0s" repeatCount="indefinite"/>
+        <animate attributeName="cx" values="-120;960;960" keyTimes="0;0.64;1" dur="14.0s" begin="0s" calcMode="spline" keySplines="0.42 0 0.58 1;0 0 1 1" repeatCount="indefinite"/>
+        <animate attributeName="cy" values="-60;370;370" keyTimes="0;0.64;1" dur="14.0s" begin="0s" calcMode="spline" keySplines="0.42 0 0.58 1;0 0 1 1" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.12;0.52;0.66;1" dur="14.0s" begin="0s" repeatCount="indefinite"/>
       </circle>
     </mask>
     <clipPath id="cardClip">
@@ -86,9 +87,6 @@ def build_player_card():
     </rect>
     <rect width="840" height="306" fill="url(#glowRight)">
       <animate attributeName="opacity" values="1;0.65;1" dur="6.2s" {EASE} repeatCount="indefinite"/>
-    </rect>
-    <rect x="0" y="-50" width="840" height="46" fill="url(#scanV)">
-      <animate attributeName="y" values="-50;310;310" keyTimes="0;0.42;1" dur="8.5s" {EASE_SWEEP} repeatCount="indefinite"/>
     </rect>
   </g>
   <path d="M 18 1 L 822 1 L 839 18 L 839 288 L 822 305 L 18 305 L 1 288 L 1 18 Z" fill="none" stroke="url(#borderGrad)" stroke-width="1.5"/>
@@ -203,19 +201,6 @@ def build_quest(is_ff):
       <stop offset="0%" stop-color="{top_stroke}" stop-opacity="0.18"/>
       <stop offset="100%" stop-color="{top_stroke}" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="hxGrad" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
-      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.6"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-    </radialGradient>
-    <mask id="hxMask">
-      <rect width="412" height="270" fill="#000000"/>
-      <circle cx="{' -90' if is_ff else '500'}" cy="{'-70' if is_ff else '340'}" r="200" fill="url(#hxGrad)">
-        <animate attributeName="cx" values="{'-90;500;500' if is_ff else '500;-90;-90'}" keyTimes="0;0.58;1" dur="7.6s" begin="{sweep_begin}" calcMode="spline" keySplines="0.42 0 0.58 1;0 0 1 1" repeatCount="indefinite"/>
-        <animate attributeName="cy" values="{'-70;340;340' if is_ff else '340;-70;-70'}" keyTimes="0;0.58;1" dur="7.6s" begin="{sweep_begin}" calcMode="spline" keySplines="0.42 0 0.58 1;0 0 1 1" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.1;0.48;0.6;1" dur="7.6s" begin="{sweep_begin}" repeatCount="indefinite"/>
-      </circle>
-    </mask>
     <clipPath id="cl">
       <path d="M 14 1 L 398 1 L 411 14 L 411 256 L 398 269 L 14 269 L 1 256 L 1 14 Z"/>
     </clipPath>
@@ -223,7 +208,6 @@ def build_quest(is_ff):
 
   <g clip-path="url(#cl)">
     <rect width="412" height="270" fill="url(#bg)"/>
-    <rect width="412" height="270" fill="url(#viperHex)" mask="url(#hxMask)"/>
     <rect width="412" height="270" fill="url(#gl)">
       <animate attributeName="opacity" values="0.65;1;0.65" dur="5.6s" begin="{sweep_begin}" {EASE} repeatCount="indefinite"/>
     </rect>

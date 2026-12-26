@@ -13,19 +13,6 @@
       <stop offset="50%" stop-color="#ffffff" stop-opacity="0.38"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
-    <radialGradient id="hxMaskTLGrad" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
-      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.65"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-    </radialGradient>
-    <mask id="hxMaskTL">
-      <rect width="412" height="270" fill="#000000"/>
-      <circle cx="-90" cy="340" r="200" fill="url(#hxMaskTLGrad)">
-        <animate attributeName="cx" values="-90;500;500" keyTimes="0;0.58;1" dur="8.0s" begin="3.4s" calcMode="spline" keySplines="0.42 0 0.58 1;0 0 1 1" repeatCount="indefinite"/>
-        <animate attributeName="cy" values="340;-70;-70" keyTimes="0;0.58;1" dur="8.0s" begin="3.4s" calcMode="spline" keySplines="0.42 0 0.58 1;0 0 1 1" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.1;0.48;0.6;1" dur="8.0s" begin="3.4s" repeatCount="indefinite"/>
-      </circle>
-    </mask>
     <clipPath id="clTL">
       <path d="M 14 1 L 398 1 L 411 14 L 411 256 L 398 269 L 14 269 L 1 256 L 1 14 Z"/>
     </clipPath>
@@ -35,7 +22,6 @@
   </defs>
   <g clip-path="url(#clTL)">
     <rect width="412" height="270" fill="url(#bgTL)"/>
-    <rect width="412" height="270" fill="url(#viperHex)" mask="url(#hxMaskTL)"/>
   </g>
   <path d="M 14 1 L 398 1 L 411 14 L 411 256 L 398 269 L 14 269 L 1 256 L 1 14 Z" fill="none" stroke="url(#bdTL)" stroke-width="1.4"/>
   <path d="M 1 36 L 1 14 L 14 1 L 42 1" fill="none" stroke="#12b854" stroke-width="2.2" stroke-linecap="round">
@@ -48,13 +34,13 @@
 
   <rect x="24" y="72" width="364" height="14" rx="7" fill="#141e17"/>
   <g clip-path="url(#barClip)">
-    <rect x="24.0" y="72" width="91.4" height="14" fill="#eab308"/><rect x="115.4" y="72" width="91.2" height="14" fill="#00ff66"/><rect x="206.6" y="72" width="80.6" height="14" fill="#a78bfa"/><rect x="287.2" y="72" width="52.2" height="14" fill="#5cff8a"/><rect x="339.4" y="72" width="36.0" height="14" fill="#22e56b"/><rect x="375.5" y="72" width="12.5" height="14" fill="#f472b6"/>
+    <rect x="24.0" y="72" width="94.8" height="14" fill="#eab308"/><rect x="118.8" y="72" width="94.6" height="14" fill="#00ff66"/><rect x="213.5" y="72" width="83.7" height="14" fill="#a78bfa"/><rect x="297.1" y="72" width="53.5" height="14" fill="#5cff8a"/><rect x="350.6" y="72" width="37.4" height="14" fill="#22e56b"/>
     <rect x="-100" y="72" width="96" height="14" fill="url(#barShimmer)">
       <animate attributeName="x" values="-100;410;410" keyTimes="0;0.36;1" dur="6.0s" calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1" repeatCount="indefinite"/>
     </rect>
   </g>
 
-  <g transform="translate(24,122)"><circle cx="6" cy="-5" r="5.5" fill="#eab308"/><text x="19" y="0" fill="#f0f5f1" font-family="'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="500">JavaScript</text><text x="166" y="0" text-anchor="end" fill="#b8f5cc" font-family="'Cascadia Code','JetBrains Mono',Consolas,ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13.5">25.1%</text></g><g transform="translate(222,122)"><circle cx="6" cy="-5" r="5.5" fill="#00ff66"/><text x="19" y="0" fill="#f0f5f1" font-family="'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="500">C</text><text x="166" y="0" text-anchor="end" fill="#b8f5cc" font-family="'Cascadia Code','JetBrains Mono',Consolas,ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13.5">25.0%</text></g><g transform="translate(24,156)"><circle cx="6" cy="-5" r="5.5" fill="#a78bfa"/><text x="19" y="0" fill="#f0f5f1" font-family="'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="500">PHP</text><text x="166" y="0" text-anchor="end" fill="#b8f5cc" font-family="'Cascadia Code','JetBrains Mono',Consolas,ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13.5">22.2%</text></g><g transform="translate(222,156)"><circle cx="6" cy="-5" r="5.5" fill="#5cff8a"/><text x="19" y="0" fill="#f0f5f1" font-family="'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="500">Python</text><text x="166" y="0" text-anchor="end" fill="#b8f5cc" font-family="'Cascadia Code','JetBrains Mono',Consolas,ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13.5">14.3%</text></g><g transform="translate(24,190)"><circle cx="6" cy="-5" r="5.5" fill="#22e56b"/><text x="19" y="0" fill="#f0f5f1" font-family="'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="500">CSS</text><text x="166" y="0" text-anchor="end" fill="#b8f5cc" font-family="'Cascadia Code','JetBrains Mono',Consolas,ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13.5">9.9%</text></g><g transform="translate(222,190)"><circle cx="6" cy="-5" r="5.5" fill="#f472b6"/><text x="19" y="0" fill="#f0f5f1" font-family="'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="500">C++</text><text x="166" y="0" text-anchor="end" fill="#b8f5cc" font-family="'Cascadia Code','JetBrains Mono',Consolas,ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13.5">3.4%</text></g>
+  <g transform="translate(24,122)"><circle cx="6" cy="-5" r="5.5" fill="#eab308"/><text x="19" y="0" fill="#f0f5f1" font-family="'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="500">JavaScript</text><text x="166" y="0" text-anchor="end" fill="#b8f5cc" font-family="'Cascadia Code','JetBrains Mono',Consolas,ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13.5">26.1%</text></g><g transform="translate(222,122)"><circle cx="6" cy="-5" r="5.5" fill="#00ff66"/><text x="19" y="0" fill="#f0f5f1" font-family="'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="500">C</text><text x="166" y="0" text-anchor="end" fill="#b8f5cc" font-family="'Cascadia Code','JetBrains Mono',Consolas,ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13.5">26.0%</text></g><g transform="translate(24,156)"><circle cx="6" cy="-5" r="5.5" fill="#a78bfa"/><text x="19" y="0" fill="#f0f5f1" font-family="'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="500">PHP</text><text x="166" y="0" text-anchor="end" fill="#b8f5cc" font-family="'Cascadia Code','JetBrains Mono',Consolas,ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13.5">23.0%</text></g><g transform="translate(222,156)"><circle cx="6" cy="-5" r="5.5" fill="#5cff8a"/><text x="19" y="0" fill="#f0f5f1" font-family="'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="500">Python</text><text x="166" y="0" text-anchor="end" fill="#b8f5cc" font-family="'Cascadia Code','JetBrains Mono',Consolas,ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13.5">14.7%</text></g><g transform="translate(24,190)"><circle cx="6" cy="-5" r="5.5" fill="#22e56b"/><text x="19" y="0" fill="#f0f5f1" font-family="'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="500">CSS</text><text x="166" y="0" text-anchor="end" fill="#b8f5cc" font-family="'Cascadia Code','JetBrains Mono',Consolas,ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13.5">10.3%</text></g>
 
   <line x1="22" y1="230" x2="390" y2="230" stroke="#1e3326" stroke-width="1"/>
   <text x="24" y="252" fill="#6d8074" font-family="'Cascadia Code','JetBrains Mono',Consolas,ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" letter-spacing="0.4">PUBLIC + C · EXCL. IPYNB</text>
