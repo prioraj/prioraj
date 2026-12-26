@@ -20,7 +20,10 @@ c700 = VectorFont(os.path.join(FONT_DIR, "Cinzel-700.ttf"))
 
 HEX_PATTERN = """<pattern id="viperHex" width="60" height="34.64" patternUnits="userSpaceOnUse">
       <path d="M 10 0 L 30 0 L 40 17.32 L 30 34.64 L 10 34.64 L 0 17.32 Z M 40 17.32 L 60 17.32 M 60 17.32 L 70 0 M 60 17.32 L 70 34.64"
-            fill="none" stroke="#00ff66" stroke-width="0.95" stroke-opacity="0.32"/>
+            fill="none" stroke="#00ff66" stroke-width="1.0" stroke-opacity="0.24">
+        <animate attributeName="stroke-opacity" values="0.14;0.52;0.14" dur="5.6s" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" repeatCount="indefinite"/>
+        <animate attributeName="stroke" values="#12b854;#00ff66;#12b854" dur="5.6s" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" repeatCount="indefinite"/>
+      </path>
     </pattern>"""
 
 
@@ -80,7 +83,7 @@ def build_player_card():
   <g clip-path="url(#cardClip)">
     <rect width="840" height="306" fill="url(#cardBg)"/>
     <rect width="840" height="306" fill="url(#viperHex)" mask="url(#hexMask)">
-      <animate attributeName="opacity" values="0.5;1;0.5" dur="6.4s" {EASE} repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.72;1;0.72" dur="6.4s" {EASE} repeatCount="indefinite"/>
     </rect>
     <rect width="840" height="306" fill="url(#glowLeft)">
       <animate attributeName="opacity" values="0.65;1;0.65" dur="5.6s" {EASE} repeatCount="indefinite"/>
@@ -219,7 +222,7 @@ def build_quest(is_ff):
   <g clip-path="url(#cl)">
     <rect width="412" height="270" fill="url(#bg)"/>
     <rect width="412" height="270" fill="url(#viperHex)" mask="url(#hxMask)">
-      <animate attributeName="opacity" values="0.45;0.95;0.45" dur="6.2s" begin="{sweep_begin}" {EASE} repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.7;1;0.7" dur="6.2s" begin="{sweep_begin}" {EASE} repeatCount="indefinite"/>
     </rect>
     <rect width="412" height="270" fill="url(#gl)">
       <animate attributeName="opacity" values="0.65;1;0.65" dur="5.6s" begin="{sweep_begin}" {EASE} repeatCount="indefinite"/>

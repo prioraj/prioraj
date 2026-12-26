@@ -22,7 +22,10 @@ EASE_SWEEP = 'calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1"'
 
 HEX_PATTERN = """<pattern id="viperHex" width="60" height="34.64" patternUnits="userSpaceOnUse">
       <path d="M 10 0 L 30 0 L 40 17.32 L 30 34.64 L 10 34.64 L 0 17.32 Z M 40 17.32 L 60 17.32 M 60 17.32 L 70 0 M 60 17.32 L 70 34.64"
-            fill="none" stroke="#00ff66" stroke-width="0.95" stroke-opacity="0.30"/>
+            fill="none" stroke="#00ff66" stroke-width="1.0" stroke-opacity="0.24">
+        <animate attributeName="stroke-opacity" values="0.14;0.52;0.14" dur="5.6s" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" repeatCount="indefinite"/>
+        <animate attributeName="stroke" values="#12b854;#00ff66;#12b854" dur="5.6s" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" repeatCount="indefinite"/>
+      </path>
     </pattern>"""
 
 USERNAME = os.environ.get("GH_USERNAME", "prioraj")
@@ -210,7 +213,7 @@ def render_server_stats(stats, updated_str):
   <g clip-path="url(#clSS)">
     <rect width="412" height="270" fill="url(#bgSS)"/>
     <rect width="412" height="270" fill="url(#viperHex)" mask="url(#hxMaskSS)">
-      <animate attributeName="opacity" values="0.45;0.95;0.45" dur="6.8s" {EASE} repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.7;1;0.7" dur="6.8s" {EASE} repeatCount="indefinite"/>
     </rect>
   </g>
   <path d="M 14 1 L 398 1 L 411 14 L 411 256 L 398 269 L 14 269 L 1 256 L 1 14 Z" fill="none" stroke="url(#bdSS)" stroke-width="1.4"/>
@@ -316,7 +319,7 @@ def render_top_langs(stats, updated_str):
   <g clip-path="url(#clTL)">
     <rect width="412" height="270" fill="url(#bgTL)"/>
     <rect width="412" height="270" fill="url(#viperHex)" mask="url(#hxMaskTL)">
-      <animate attributeName="opacity" values="0.45;0.95;0.45" dur="6.8s" begin="2.0s" {EASE} repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.7;1;0.7" dur="6.8s" begin="2.0s" {EASE} repeatCount="indefinite"/>
     </rect>
   </g>
   <path d="M 14 1 L 398 1 L 411 14 L 411 256 L 398 269 L 14 269 L 1 256 L 1 14 Z" fill="none" stroke="url(#bdTL)" stroke-width="1.4"/>
