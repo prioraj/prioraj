@@ -2,9 +2,13 @@
   <img src="assets/banner.svg" alt="Voidborn Banner" width="100%" />
 </div>
 
+<br>
+
 <p align="center">
   <img src="assets/hud-divider.svg" alt="" width="100%" />
 </p>
+
+<br>
 
 <div align="center">
   <img src="assets/player-card.svg" alt="Prioraj Sinha — @prioraj // Voidborn | CSE Student, AI/CV & Web Dev, Artist, Gamer" width="100%" />
@@ -21,10 +25,13 @@
 </p>
 
 <br>
+<br>
 
 <p align="center">
   <img src="assets/heading-loadout.svg" alt="Loadout" width="100%" />
 </p>
+
+<br>
 
 <table width="100%">
   <tr>
@@ -44,13 +51,14 @@
 </table>
 
 <br>
+<br>
 
 <p align="center">
   <img src="assets/heading-builds.svg" alt="Active Builds" width="100%" />
 </p>
 
 <p align="center">
-  <img width="49%" src="assets/quest-forenfuse.svg" alt="ForenFuse — Private AI Research (89.4% ACC, 96.1% AUC, 41.8% IoU on CASIA v2)" />
+  <img width="49%" src="assets/quest-forenfuse.svg" alt="ForenFuse — Private AI Research (89.4% ACC, 96.1% AUC, 41.8% IoU on CASIA v2)" />&nbsp;
   <a href="https://github.com/prioraj/Projects/tree/main/PrismNest"><img width="49%" src="assets/quest-prismnest.svg" alt="PrismNest — Public Web App (PHP, JS, HTML/CSS, Firebase)" /></a>
 </p>
 
@@ -59,27 +67,36 @@
 </p>
 
 <br>
+<br>
 
 <p align="center">
   <img src="assets/heading-stats.svg" alt="Server Stats" width="100%" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/prioraj"><img width="49%" src="assets/server-stats.svg" alt="Prioraj's Server Stats" /></a>
+  <a href="https://github.com/prioraj"><img width="49%" src="assets/server-stats.svg" alt="Prioraj's Server Stats" /></a>&nbsp;
   <a href="https://github.com/prioraj"><img width="49%" src="assets/top-langs.svg" alt="Prioraj's Top Languages" /></a>
 </p>
+
+<br>
 
 <p align="center">
   <a href="https://github.com/prioraj"><img width="100%" src="assets/activity-grid.svg" alt="Prioraj's Contribution Activity Matrix" /></a>
 </p>
 
+<br>
+
 <p align="center">
   <img src="assets/hud-divider.svg" alt="" width="100%" />
 </p>
 
+<br>
+
 <p align="center">
   <img src="assets/heading-comms.svg" alt="Comms" width="100%" />
 </p>
+
+<br>
 
 <div align="center">
   <a href="https://www.linkedin.com/in/prioraj-sinha/"><img width="36" height="36" src="assets/icon-linkedin.svg" alt="LinkedIn" /></a>
@@ -94,5 +111,7 @@
   &nbsp;&nbsp;&nbsp;&nbsp;
   <a href="https://www.facebook.com/UV.Prioraj"><img width="36" height="36" src="https://cdn.simpleicons.org/facebook/12b854" alt="Facebook" /></a>
 </div>
+
+<br>
 
 <p align="center"><sub><code>// powered by coffee, late-night builds &amp; boss fights</code></sub></p>
