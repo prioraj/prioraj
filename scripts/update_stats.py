@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate spacious, readable animated emerald-green Voidborn HUD stats & activity SVGs."""
+"""Generate refined Viper HUD stats & activity SVGs with hex mesh & spline-eased motion."""
 
 from datetime import datetime, timezone
 import json
@@ -17,6 +17,13 @@ c700 = VectorFont(os.path.join(FONT_DIR, "Cinzel-700.ttf"))
 
 UI_FONT = "'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif"
 MONO_FONT = "'Cascadia Code','JetBrains Mono',Consolas,ui-monospace,SFMono-Regular,Menlo,monospace"
+EASE = 'calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"'
+EASE_SWEEP = 'calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1"'
+
+HEX_PATTERN = """<pattern id="viperHex" width="48" height="41.57" patternUnits="userSpaceOnUse">
+      <path d="M 12 0 L 36 0 L 48 20.78 L 36 41.57 L 12 41.57 L 0 20.78 Z M 48 20.78 L 60 20.78 M -12 20.78 L 0 20.78"
+            fill="none" stroke="#00ff66" stroke-width="0.7" stroke-opacity="0.16"/>
+    </pattern>"""
 
 USERNAME = os.environ.get("GH_USERNAME", "prioraj")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
@@ -162,9 +169,18 @@ def render_server_stats(stats, updated_str):
         row = idx // 3
         x = 22 + col * 126
         y = 70 + row * 80
+        # Keep KPI tiles crisp & static for effortless reading; only COMMITS gets a subtle accent glow
+        stroke = "#1e3326"
+        border_el = f'<rect width="116" height="68" rx="8" fill="#0e1510" fill-opacity="0.88" stroke="{stroke}" stroke-width="1.1"/>'
+        if idx == 0:
+            border_el = (
+                '<rect width="116" height="68" rx="8" fill="#0e1510" fill-opacity="0.88" stroke="#00ff66" stroke-width="1.1">'
+                f'<animate attributeName="stroke-opacity" values="0.3;0.85;0.3" dur="4.2s" {EASE} repeatCount="indefinite"/>'
+                '</rect>'
+            )
         tile_svgs.append(
             f'<g transform="translate({x},{y})">'
-            f'<rect width="116" height="68" rx="8" fill="#0e1510" fill-opacity="0.85" stroke="#1e3326" stroke-width="1.1"><animate attributeName="stroke" values="#1e3326;#00ff66;#1e3326" dur="4.8s" begin="{idx * 0.65:.2f}s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="0.7;0.9;0.7" dur="4.8s" begin="{idx * 0.65:.2f}s" repeatCount="indefinite"/></rect>'
+            f'{border_el}'
             f'{c600.to_path(label, 58, 23, 10.5, "#72f29c", anchor="middle", letter_spacing=0.9)}'
             f'{c700.to_path(val, 58, 54, 24, color, anchor="middle", letter_spacing=0.8)}'
             f"</g>"
@@ -180,22 +196,35 @@ def render_server_stats(stats, updated_str):
       <stop offset="0%" stop-color="#00ff66" stop-opacity="0.65"/>
       <stop offset="100%" stop-color="#12b854" stop-opacity="0.55"/>
     </linearGradient>
+    <radialGradient id="hxSS" cx="85%" cy="15%" r="55%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    {HEX_PATTERN}
+    <mask id="hxMaskSS"><rect width="412" height="270" fill="url(#hxSS)"/></mask>
     <clipPath id="clSS">
       <path d="M 14 1 L 398 1 L 411 14 L 411 256 L 398 269 L 14 269 L 1 256 L 1 14 Z"/>
     </clipPath>
   </defs>
-  <g clip-path="url(#clSS)"><rect width="412" height="270" fill="url(#bgSS)"/></g>
+  <g clip-path="url(#clSS)">
+    <rect width="412" height="270" fill="url(#bgSS)"/>
+    <rect width="412" height="270" fill="url(#viperHex)" mask="url(#hxMaskSS)">
+      <animate attributeName="opacity" values="0.3;0.8;0.3" dur="6.8s" {EASE} repeatCount="indefinite"/>
+    </rect>
+  </g>
   <path d="M 14 1 L 398 1 L 411 14 L 411 256 L 398 269 L 14 269 L 1 256 L 1 14 Z" fill="none" stroke="url(#bdSS)" stroke-width="1.4"/>
-  <path d="M 1 36 L 1 14 L 14 1 L 42 1" fill="none" stroke="#00ff66" stroke-width="2.2" stroke-linecap="round"><animate attributeName="stroke-opacity" values="1;0.4;1" dur="3.2s" repeatCount="indefinite"/></path>
+  <path d="M 1 36 L 1 14 L 14 1 L 42 1" fill="none" stroke="#00ff66" stroke-width="2.2" stroke-linecap="round">
+    <animate attributeName="stroke-opacity" values="1;0.6;1" dur="4.2s" {EASE} repeatCount="indefinite"/>
+  </path>
 
-  <polygon points="24,29 29,24 34,29 29,34" fill="#00ff66"><animate attributeName="opacity" values="1;0.3;1" dur="2.6s" repeatCount="indefinite"/></polygon>
+  <polygon points="24,29 29,24 34,29 29,34" fill="#00ff66"/>
   {c700.to_path("SERVER STATS", 42, 34, 12.8, "#00ff66", letter_spacing=1.5)}
   <circle cx="326" cy="29" r="3.8" fill="#00ff66">
-    <animate attributeName="opacity" values="1;0.45;1" dur="2.2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;0.55;1" dur="2.6s" {EASE} repeatCount="indefinite"/>
   </circle>
   <circle cx="326" cy="29" r="3.8" fill="none" stroke="#00ff66" stroke-width="1.2">
-    <animate attributeName="r" values="3.8;9.5" dur="2.2s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.7;0" dur="2.2s" repeatCount="indefinite"/>
+    <animate attributeName="r" values="3.8;10" dur="2.6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.72;0" dur="2.6s" repeatCount="indefinite"/>
   </circle>
   <text x="338" y="33.5" fill="#b8f5cc" font-family="{MONO_FONT}" font-size="11.5" letter-spacing="0.6">LIVE</text>
   <line x1="22" y1="52" x2="390" y2="52" stroke="#1e3326" stroke-width="1.2"/>
@@ -217,7 +246,6 @@ def render_top_langs(stats, updated_str):
             raw_langs[k] = v
             added_extra.append(k)
     filtered = {k: v for k, v in raw_langs.items() if k not in EXCLUDED_LANGS}
-    excluded_note = bool(filtered) and len(filtered) < len(raw_langs)
     source = filtered if filtered else raw_langs
 
     items = sorted(source.items(), key=lambda kv: kv[1], reverse=True)
@@ -242,7 +270,7 @@ def render_top_langs(stats, updated_str):
         short = name if len(name) <= 13 else name[:12] + "…"
         legend.append(
             f'<g transform="translate({lx},{ly})">'
-            f'<circle cx="6" cy="-5" r="5.5" fill="{col}"><animate attributeName="r" values="5;6.4;5" dur="3.0s" begin="{idx * 0.4:.2f}s" repeatCount="indefinite"/></circle>'
+            f'<circle cx="6" cy="-5" r="5.5" fill="{col}"/>'
             f'<text x="19" y="0" fill="#f0f5f1" font-family="{UI_FONT}" font-size="14.5" font-weight="500">{short}</text>'
             f'<text x="166" y="0" text-anchor="end" fill="#b8f5cc" font-family="{MONO_FONT}" font-size="13.5">{pct:.1f}%</text>'
             f"</g>"
@@ -267,9 +295,15 @@ def render_top_langs(stats, updated_str):
     </linearGradient>
     <linearGradient id="barShimmer" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.32"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.38"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
+    <radialGradient id="hxTL" cx="15%" cy="85%" r="58%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    {HEX_PATTERN}
+    <mask id="hxMaskTL"><rect width="412" height="270" fill="url(#hxTL)"/></mask>
     <clipPath id="clTL">
       <path d="M 14 1 L 398 1 L 411 14 L 411 256 L 398 269 L 14 269 L 1 256 L 1 14 Z"/>
     </clipPath>
@@ -277,19 +311,26 @@ def render_top_langs(stats, updated_str):
       <rect x="24" y="72" width="364" height="14" rx="7"/>
     </clipPath>
   </defs>
-  <g clip-path="url(#clTL)"><rect width="412" height="270" fill="url(#bgTL)"/></g>
+  <g clip-path="url(#clTL)">
+    <rect width="412" height="270" fill="url(#bgTL)"/>
+    <rect width="412" height="270" fill="url(#viperHex)" mask="url(#hxMaskTL)">
+      <animate attributeName="opacity" values="0.3;0.8;0.3" dur="6.8s" begin="2.0s" {EASE} repeatCount="indefinite"/>
+    </rect>
+  </g>
   <path d="M 14 1 L 398 1 L 411 14 L 411 256 L 398 269 L 14 269 L 1 256 L 1 14 Z" fill="none" stroke="url(#bdTL)" stroke-width="1.4"/>
-  <path d="M 1 36 L 1 14 L 14 1 L 42 1" fill="none" stroke="#00ff66" stroke-width="2.2" stroke-linecap="round"><animate attributeName="stroke-opacity" values="0.4;1;0.4" dur="3.2s" repeatCount="indefinite"/></path>
+  <path d="M 1 36 L 1 14 L 14 1 L 42 1" fill="none" stroke="#12b854" stroke-width="2.2" stroke-linecap="round">
+    <animate attributeName="stroke-opacity" values="0.6;1;0.6" dur="4.2s" {EASE} repeatCount="indefinite"/>
+  </path>
 
-  <polygon points="24,29 29,24 34,29 29,34" fill="#22e56b"><animate attributeName="opacity" values="1;0.3;1" dur="2.6s" begin="1.1s" repeatCount="indefinite"/></polygon>
+  <polygon points="24,29 29,24 34,29 29,34" fill="#22e56b"/>
   {c700.to_path("TOP LANGUAGES", 42, 34, 12.8, "#22e56b", letter_spacing=1.5)}
   <line x1="22" y1="52" x2="390" y2="52" stroke="#1e3326" stroke-width="1.2"/>
 
   <rect x="24" y="72" width="364" height="14" rx="7" fill="#141e17"/>
   <g clip-path="url(#barClip)">
     {''.join(segments)}
-    <rect x="-100" y="72" width="90" height="14" fill="url(#barShimmer)">
-      <animate attributeName="x" values="-100;410" dur="4.2s" repeatCount="indefinite"/>
+    <rect x="-100" y="72" width="96" height="14" fill="url(#barShimmer)">
+      <animate attributeName="x" values="-100;410;410" keyTimes="0;0.36;1" dur="6.0s" {EASE_SWEEP} repeatCount="indefinite"/>
     </rect>
   </g>
 
@@ -360,11 +401,11 @@ def render_activity_grid(stats, updated_str):
             y = grid_y + wd * pitch
             if lvl > 0:
                 active_count += 1
-                delay = (col * 0.08 + wd * 0.14) % 3.6
+                delay = (col * 0.08 + wd * 0.14) % 4.0
                 rects.append(
                     f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="2.5" fill="{color}">'
                     f'<title>{d.get("date", "")}: {count} contribution(s)</title>'
-                    f'<animate attributeName="opacity" values="1;0.6;1" dur="3.6s" begin="{delay:.2f}s" repeatCount="indefinite"/>'
+                    f'<animate attributeName="opacity" values="1;0.65;1" dur="4.0s" begin="{delay:.2f}s" {EASE} repeatCount="indefinite"/>'
                     f"</rect>"
                 )
             else:
@@ -377,7 +418,7 @@ def render_activity_grid(stats, updated_str):
                 rects.append(f'<rect x="{x:.1f}" y="{grid_y + wd * pitch:.1f}" width="{cell}" height="{cell}" rx="2.5" fill="#111713"/>')
 
     legend_swatches = [
-        f'<rect x="{696 + i * 16}" y="22" width="12" height="12" rx="2.5" fill="{HEAT_COLORS[i]}"><animate attributeName="opacity" values="1;0.45;1" dur="3.0s" begin="{i * 0.3:.2f}s" repeatCount="indefinite"/></rect>' for i in range(5)
+        f'<rect x="{696 + i * 16}" y="22" width="12" height="12" rx="2.5" fill="{HEAT_COLORS[i]}"/>' for i in range(5)
     ]
     grid_w = 53 * pitch - gap
     grid_h = 7 * pitch - gap
@@ -409,10 +450,14 @@ def render_activity_grid(stats, updated_str):
 
   <g clip-path="url(#clAG)"><rect width="840" height="240" fill="url(#bgAG)"/></g>
   <path d="M 16 1 L 824 1 L 839 16 L 839 224 L 824 239 L 16 239 L 1 224 L 1 16 Z" fill="none" stroke="url(#bdAG)" stroke-width="1.4"/>
-  <path d="M 1 40 L 1 16 L 16 1 L 50 1" fill="none" stroke="#00ff66" stroke-width="2.4" stroke-linecap="round"><animate attributeName="stroke-opacity" values="1;0.4;1" dur="3.4s" repeatCount="indefinite"/></path>
-  <path d="M 839 200 L 839 224 L 824 239 L 790 239" fill="none" stroke="#00ff66" stroke-width="2.4" stroke-linecap="round"><animate attributeName="stroke-opacity" values="0.4;1;0.4" dur="3.4s" repeatCount="indefinite"/></path>
+  <path d="M 1 40 L 1 16 L 16 1 L 50 1" fill="none" stroke="#00ff66" stroke-width="2.4" stroke-linecap="round">
+    <animate attributeName="stroke-opacity" values="1;0.6;1" dur="4.4s" {EASE} repeatCount="indefinite"/>
+  </path>
+  <path d="M 839 200 L 839 224 L 824 239 L 790 239" fill="none" stroke="#00ff66" stroke-width="2.4" stroke-linecap="round">
+    <animate attributeName="stroke-opacity" values="0.6;1;0.6" dur="4.4s" {EASE} repeatCount="indefinite"/>
+  </path>
 
-  <polygon points="24,29 29,24 34,29 29,34" fill="#00ff66"><animate attributeName="opacity" values="1;0.3;1" dur="2.6s" repeatCount="indefinite"/></polygon>
+  <polygon points="24,29 29,24 34,29 29,34" fill="#00ff66"/>
   {c700.to_path("ACTIVITY MATRIX", 44, 34, 13.5, "#00ff66", letter_spacing=1.8)}
   {c600.to_path(f"{total_contribs} CONTRIBUTIONS", 252, 34, 12.2, "#b8f5cc", letter_spacing=1.1)}
   <text x="686" y="33" text-anchor="end" fill="#6d8074" font-family="{MONO_FONT}" font-size="11">LESS</text>
@@ -426,7 +471,7 @@ def render_activity_grid(stats, updated_str):
 
   <g clip-path="url(#gridClip)">
     <rect x="-120" y="{grid_y:.1f}" width="110" height="{grid_h:.1f}" fill="url(#scanAG)">
-      <animate attributeName="x" values="-120;840" dur="7.5s" repeatCount="indefinite"/>
+      <animate attributeName="x" values="-120;840;840" keyTimes="0;0.42;1" dur="9.0s" {EASE_SWEEP} repeatCount="indefinite"/>
     </rect>
   </g>
 
@@ -448,7 +493,7 @@ def main():
     ]:
         with open(os.path.join(OUT_DIR, fname), "w", encoding="utf-8") as f:
             f.write(content)
-    print(f"Updated green Cinzel SVGs: repos={stats['public_repos']} commits={stats['commits']} contribs={stats['total_contributions']}")
+    print(f"Updated Viper hex SVGs: repos={stats['public_repos']} commits={stats['commits']} contribs={stats['total_contributions']}")
 
 
 if __name__ == "__main__":

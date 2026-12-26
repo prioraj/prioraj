@@ -2,12 +2,12 @@
   <defs>
     <linearGradient id="leftLine" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#00ff66" stop-opacity="0"/>
-      <stop offset="65%" stop-color="#22e56b" stop-opacity="0.75"/>
+      <stop offset="65%" stop-color="#22e56b" stop-opacity="0.7"/>
       <stop offset="100%" stop-color="#12b854" stop-opacity="1"/>
     </linearGradient>
     <linearGradient id="rightLine" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#12b854" stop-opacity="1"/>
-      <stop offset="35%" stop-color="#22e56b" stop-opacity="0.75"/>
+      <stop offset="35%" stop-color="#22e56b" stop-opacity="0.7"/>
       <stop offset="100%" stop-color="#00ff66" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="pulseGreen" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -26,21 +26,19 @@
   <rect x="438" y="10" width="402" height="1.8" rx="1" fill="url(#rightLine)"/>
 
   <g clip-path="url(#clipLeft)">
-    <rect x="402" y="9.5" width="70" height="2.8" rx="1.4" fill="url(#pulseGreen)">
-      <animate attributeName="x" values="402;-80" dur="3.8s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.95;0.75;0" dur="3.8s" repeatCount="indefinite"/>
+    <rect x="402" y="9.5" width="76" height="2.8" rx="1.4" fill="url(#pulseGreen)">
+      <animate attributeName="x" values="402;-90;-90" keyTimes="0;0.38;1" dur="5.6s" calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1" repeatCount="indefinite"/>
     </rect>
   </g>
   <g clip-path="url(#clipRight)">
-    <rect x="368" y="9.5" width="70" height="2.8" rx="1.4" fill="url(#pulseGreen)">
-      <animate attributeName="x" values="368;840" dur="3.8s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.95;0.75;0" dur="3.8s" repeatCount="indefinite"/>
+    <rect x="362" y="9.5" width="76" height="2.8" rx="1.4" fill="url(#pulseGreen)">
+      <animate attributeName="x" values="362;840;840" keyTimes="0;0.38;1" dur="5.6s" calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1" repeatCount="indefinite"/>
     </rect>
   </g>
 
   <polygon points="420,3 428,11 420,19 412,11" fill="#070908" stroke="url(#nodeGrad)" stroke-width="1.8"/>
-  <circle cx="420" cy="11" r="2.4" fill="#00ff66">
-    <animate attributeName="r" values="1.8;3.2;1.8" dur="2.6s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.7;1;0.7" dur="2.6s" repeatCount="indefinite"/>
+  <circle cx="420" cy="11" r="2.2" fill="#00ff66">
+    <animate attributeName="r" values="1.8;3.0;1.8" dur="3.4s" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.65;1;0.65" dur="3.4s" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" repeatCount="indefinite"/>
   </circle>
 </svg>
