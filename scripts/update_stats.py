@@ -164,7 +164,7 @@ def render_server_stats(stats, updated_str):
         y = 70 + row * 80
         tile_svgs.append(
             f'<g transform="translate({x},{y})">'
-            f'<rect width="116" height="68" rx="8" fill="#0e1510" fill-opacity="0.85" stroke="#1e3326" stroke-width="1.1"/>'
+            f'<rect width="116" height="68" rx="8" fill="#0e1510" fill-opacity="0.85" stroke="#1e3326" stroke-width="1.1"><animate attributeName="stroke" values="#1e3326;#00ff66;#1e3326" dur="4.8s" begin="{idx * 0.65:.2f}s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="0.7;0.9;0.7" dur="4.8s" begin="{idx * 0.65:.2f}s" repeatCount="indefinite"/></rect>'
             f'{c600.to_path(label, 58, 23, 10.5, "#72f29c", anchor="middle", letter_spacing=0.9)}'
             f'{c700.to_path(val, 58, 54, 24, color, anchor="middle", letter_spacing=0.8)}'
             f"</g>"
@@ -186,9 +186,9 @@ def render_server_stats(stats, updated_str):
   </defs>
   <g clip-path="url(#clSS)"><rect width="412" height="270" fill="url(#bgSS)"/></g>
   <path d="M 14 1 L 398 1 L 411 14 L 411 256 L 398 269 L 14 269 L 1 256 L 1 14 Z" fill="none" stroke="url(#bdSS)" stroke-width="1.4"/>
-  <path d="M 1 36 L 1 14 L 14 1 L 42 1" fill="none" stroke="#00ff66" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M 1 36 L 1 14 L 14 1 L 42 1" fill="none" stroke="#00ff66" stroke-width="2.2" stroke-linecap="round"><animate attributeName="stroke-opacity" values="1;0.4;1" dur="3.2s" repeatCount="indefinite"/></path>
 
-  <polygon points="24,29 29,24 34,29 29,34" fill="#00ff66"/>
+  <polygon points="24,29 29,24 34,29 29,34" fill="#00ff66"><animate attributeName="opacity" values="1;0.3;1" dur="2.6s" repeatCount="indefinite"/></polygon>
   {c700.to_path("SERVER STATS", 42, 34, 12.8, "#00ff66", letter_spacing=1.5)}
   <circle cx="326" cy="29" r="3.8" fill="#00ff66">
     <animate attributeName="opacity" values="1;0.45;1" dur="2.2s" repeatCount="indefinite"/>
@@ -242,7 +242,7 @@ def render_top_langs(stats, updated_str):
         short = name if len(name) <= 13 else name[:12] + "…"
         legend.append(
             f'<g transform="translate({lx},{ly})">'
-            f'<circle cx="6" cy="-5" r="5.5" fill="{col}"/>'
+            f'<circle cx="6" cy="-5" r="5.5" fill="{col}"><animate attributeName="r" values="5;6.4;5" dur="3.0s" begin="{idx * 0.4:.2f}s" repeatCount="indefinite"/></circle>'
             f'<text x="19" y="0" fill="#f0f5f1" font-family="{UI_FONT}" font-size="14.5" font-weight="500">{short}</text>'
             f'<text x="166" y="0" text-anchor="end" fill="#b8f5cc" font-family="{MONO_FONT}" font-size="13.5">{pct:.1f}%</text>'
             f"</g>"
@@ -279,9 +279,9 @@ def render_top_langs(stats, updated_str):
   </defs>
   <g clip-path="url(#clTL)"><rect width="412" height="270" fill="url(#bgTL)"/></g>
   <path d="M 14 1 L 398 1 L 411 14 L 411 256 L 398 269 L 14 269 L 1 256 L 1 14 Z" fill="none" stroke="url(#bdTL)" stroke-width="1.4"/>
-  <path d="M 1 36 L 1 14 L 14 1 L 42 1" fill="none" stroke="#12b854" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M 1 36 L 1 14 L 14 1 L 42 1" fill="none" stroke="#00ff66" stroke-width="2.2" stroke-linecap="round"><animate attributeName="stroke-opacity" values="0.4;1;0.4" dur="3.2s" repeatCount="indefinite"/></path>
 
-  <polygon points="24,29 29,24 34,29 29,34" fill="#22e56b"/>
+  <polygon points="24,29 29,24 34,29 29,34" fill="#22e56b"><animate attributeName="opacity" values="1;0.3;1" dur="2.6s" begin="1.1s" repeatCount="indefinite"/></polygon>
   {c700.to_path("TOP LANGUAGES", 42, 34, 12.8, "#22e56b", letter_spacing=1.5)}
   <line x1="22" y1="52" x2="390" y2="52" stroke="#1e3326" stroke-width="1.2"/>
 
@@ -377,7 +377,7 @@ def render_activity_grid(stats, updated_str):
                 rects.append(f'<rect x="{x:.1f}" y="{grid_y + wd * pitch:.1f}" width="{cell}" height="{cell}" rx="2.5" fill="#111713"/>')
 
     legend_swatches = [
-        f'<rect x="{696 + i * 16}" y="22" width="12" height="12" rx="2.5" fill="{HEAT_COLORS[i]}"/>' for i in range(5)
+        f'<rect x="{696 + i * 16}" y="22" width="12" height="12" rx="2.5" fill="{HEAT_COLORS[i]}"><animate attributeName="opacity" values="1;0.45;1" dur="3.0s" begin="{i * 0.3:.2f}s" repeatCount="indefinite"/></rect>' for i in range(5)
     ]
     grid_w = 53 * pitch - gap
     grid_h = 7 * pitch - gap
@@ -409,10 +409,10 @@ def render_activity_grid(stats, updated_str):
 
   <g clip-path="url(#clAG)"><rect width="840" height="240" fill="url(#bgAG)"/></g>
   <path d="M 16 1 L 824 1 L 839 16 L 839 224 L 824 239 L 16 239 L 1 224 L 1 16 Z" fill="none" stroke="url(#bdAG)" stroke-width="1.4"/>
-  <path d="M 1 40 L 1 16 L 16 1 L 50 1" fill="none" stroke="#00ff66" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M 839 200 L 839 224 L 824 239 L 790 239" fill="none" stroke="#12b854" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M 1 40 L 1 16 L 16 1 L 50 1" fill="none" stroke="#00ff66" stroke-width="2.4" stroke-linecap="round"><animate attributeName="stroke-opacity" values="1;0.4;1" dur="3.4s" repeatCount="indefinite"/></path>
+  <path d="M 839 200 L 839 224 L 824 239 L 790 239" fill="none" stroke="#00ff66" stroke-width="2.4" stroke-linecap="round"><animate attributeName="stroke-opacity" values="0.4;1;0.4" dur="3.4s" repeatCount="indefinite"/></path>
 
-  <polygon points="24,29 29,24 34,29 29,34" fill="#00ff66"/>
+  <polygon points="24,29 29,24 34,29 29,34" fill="#00ff66"><animate attributeName="opacity" values="1;0.3;1" dur="2.6s" repeatCount="indefinite"/></polygon>
   {c700.to_path("ACTIVITY MATRIX", 44, 34, 13.5, "#00ff66", letter_spacing=1.8)}
   {c600.to_path(f"{total_contribs} CONTRIBUTIONS", 252, 34, 12.2, "#b8f5cc", letter_spacing=1.1)}
   <text x="686" y="33" text-anchor="end" fill="#6d8074" font-family="{MONO_FONT}" font-size="11">LESS</text>

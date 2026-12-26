@@ -64,14 +64,21 @@ def build_player_card():
   <g clip-path="url(#cardClip)">
     <rect width="840" height="306" fill="url(#cardBg)"/>
     <rect width="840" height="306" fill="url(#grid)"/>
-    <rect width="840" height="306" fill="url(#glowLeft)"/>
-    <rect width="840" height="306" fill="url(#glowRight)"/>
+    <rect width="840" height="306" fill="url(#glowLeft)">
+      <animate attributeName="opacity" values="0.65;1;0.65" dur="5.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect width="840" height="306" fill="url(#glowRight)">
+      <animate attributeName="opacity" values="1;0.6;1" dur="5.8s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="0" y="-40" width="840" height="38" fill="#00ff66" fill-opacity="0.045">
+      <animate attributeName="y" values="-40;320" dur="6.8s" repeatCount="indefinite"/>
+    </rect>
   </g>
   <path d="M 18 1 L 822 1 L 839 18 L 839 288 L 822 305 L 18 305 L 1 288 L 1 18 Z" fill="none" stroke="url(#borderGrad)" stroke-width="1.5"/>
-  <path d="M 1 48 L 1 18 L 18 1 L 58 1" fill="none" stroke="#00ff66" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M 839 258 L 839 288 L 822 305 L 782 305" fill="none" stroke="#12b854" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 1 48 L 1 18 L 18 1 L 58 1" fill="none" stroke="#00ff66" stroke-width="2.5" stroke-linecap="round"><animate attributeName="stroke-opacity" values="1;0.45;1" dur="3.2s" repeatCount="indefinite"/></path>
+  <path d="M 839 258 L 839 288 L 822 305 L 782 305" fill="none" stroke="#00ff66" stroke-width="2.5" stroke-linecap="round"><animate attributeName="stroke-opacity" values="0.45;1;0.45" dur="3.2s" repeatCount="indefinite"/></path>
 
-  <polygon points="32,31 38,25 44,31 38,37" fill="#00ff66"/>
+  <polygon points="32,31 38,25 44,31 38,37" fill="#00ff66"><animate attributeName="opacity" values="1;0.3;1" dur="2.6s" repeatCount="indefinite"/></polygon>
   {c700.to_path("PLAYER PROFILE", 55, 36, 14, "#00ff66", letter_spacing=2.2)}
   <circle cx="670" cy="31" r="4.5" fill="#00ff66">
     <animate attributeName="opacity" values="1;0.45;1" dur="2.4s" repeatCount="indefinite"/>
@@ -90,13 +97,13 @@ def build_player_card():
   <text x="34" y="203" fill="#cbd5e1" font-family="{UI_FONT}" font-size="15.5">and dark-mode interfaces.</text>
 
   <g font-family="{UI_FONT}" font-size="12" font-weight="600" letter-spacing="0.8">
-    <rect x="32" y="220" width="128" height="30" rx="6" fill="#1fd660" fill-opacity="0.12" stroke="#00ff66" stroke-opacity="0.5" stroke-width="1"/>
+    <rect x="32" y="220" width="128" height="30" rx="6" fill="#1fd660" fill-opacity="0.12" stroke="#00ff66" stroke-opacity="0.5" stroke-width="1"><animate attributeName="stroke-opacity" values="0.35;0.95;0.35" dur="4s" begin="0s" repeatCount="indefinite"/></rect>
     <text x="96" y="239.5" text-anchor="middle" fill="#72f29c">CSE STUDENT</text>
 
-    <rect x="169" y="220" width="132" height="30" rx="6" fill="#12b854" fill-opacity="0.14" stroke="#22e56b" stroke-opacity="0.5" stroke-width="1"/>
+    <rect x="169" y="220" width="132" height="30" rx="6" fill="#12b854" fill-opacity="0.14" stroke="#22e56b" stroke-opacity="0.5" stroke-width="1"><animate attributeName="stroke-opacity" values="0.35;0.95;0.35" dur="4s" begin="1.3s" repeatCount="indefinite"/></rect>
     <text x="235" y="239.5" text-anchor="middle" fill="#5ef08e">AI / CV &amp; WEB</text>
 
-    <rect x="310" y="220" width="146" height="30" rx="6" fill="#0c8c3f" fill-opacity="0.16" stroke="#5cff8a" stroke-opacity="0.45" stroke-width="1"/>
+    <rect x="310" y="220" width="146" height="30" rx="6" fill="#0c8c3f" fill-opacity="0.16" stroke="#5cff8a" stroke-opacity="0.45" stroke-width="1"><animate attributeName="stroke-opacity" values="0.35;0.95;0.35" dur="4s" begin="2.6s" repeatCount="indefinite"/></rect>
     <text x="383" y="239.5" text-anchor="middle" fill="#98f7b8">ARTIST • GAMER</text>
   </g>
 
@@ -183,17 +190,22 @@ def build_quest(is_ff):
 
   <g clip-path="url(#cl)">
     <rect width="412" height="270" fill="url(#bg)"/>
-    <rect width="412" height="270" fill="url(#gl)"/>
+    <rect width="412" height="270" fill="url(#gl)">
+      <animate attributeName="opacity" values="0.65;1;0.65" dur="5.0s" begin="{delay}" repeatCount="indefinite"/>
+    </rect>
+    <rect x="-120" y="0" width="90" height="270" fill="#00ff66" fill-opacity="0.045" transform="skewX(-18)">
+      <animate attributeName="x" values="-140;560" dur="6.4s" begin="{delay}" repeatCount="indefinite"/>
+    </rect>
   </g>
   <path d="M 14 1 L 398 1 L 411 14 L 411 256 L 398 269 L 14 269 L 1 256 L 1 14 Z" fill="none" stroke="url(#bd)" stroke-width="1.4"/>
-  <path d="M 1 36 L 1 14 L 14 1 L 42 1" fill="none" stroke="{top_stroke}" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M 1 36 L 1 14 L 14 1 L 42 1" fill="none" stroke="{top_stroke}" stroke-width="2.2" stroke-linecap="round"><animate attributeName="stroke-opacity" values="1;0.4;1" dur="3.4s" begin="{delay}" repeatCount="indefinite"/></path>
 
   <polygon points="24,29 29,24 34,29 29,34" fill="{accent}">
     <animate attributeName="opacity" values="1;0.35;1" dur="3s" begin="{delay}" repeatCount="indefinite"/>
   </polygon>
   {c700.to_path(tag, 42, 34, 12.2, accent, letter_spacing=1.3)}
 
-  <rect x="308" y="16" width="80" height="26" rx="5" fill="{bcol}" fill-opacity="0.18" stroke="{bcol}" stroke-opacity="0.55" stroke-width="1"/>
+  <rect x="308" y="16" width="80" height="26" rx="5" fill="{bcol}" fill-opacity="0.18" stroke="{bcol}" stroke-opacity="0.55" stroke-width="1"><animate attributeName="stroke-opacity" values="0.35;0.95;0.35" dur="3.2s" begin="{delay}" repeatCount="indefinite"/></rect>
   <text x="348" y="33.5" text-anchor="middle" fill="{btxt}" font-family="{MONO_FONT}" font-size="11.5" font-weight="700" letter-spacing="0.8">{badge}</text>
 
   <line x1="24" y1="54" x2="388" y2="54" stroke="#1e3326" stroke-width="1.2"/>
@@ -224,9 +236,18 @@ def build_heading(text, accent="#00ff66"):
       <stop offset="100%" stop-color="#1e3326" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <polygon points="4,18 12,10 20,18 12,26" fill="{accent}"/>
+  <clipPath id="hlClip"><rect x="{lx:.1f}" y="15" width="{840 - lx:.1f}" height="6"/></clipPath>
+  <polygon points="4,18 12,10 20,18 12,26" fill="{accent}">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2.8s" repeatCount="indefinite"/>
+  </polygon>
   {c700.to_path(text, 34, 24.5, 18.5, "#f0f5f1", letter_spacing=3.0)}
   <rect x="{lx:.1f}" y="17.5" width="{840 - lx:.1f}" height="1.4" fill="url(#hg)"/>
+  <g clip-path="url(#hlClip)">
+    <rect x="{lx - 90:.1f}" y="16.8" width="90" height="2.8" rx="1.4" fill="{accent}" fill-opacity="0.85">
+      <animate attributeName="x" values="{lx - 90:.1f};840" dur="4.4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.95;0.6;0" dur="4.4s" repeatCount="indefinite"/>
+    </rect>
+  </g>
 </svg>
 """
 
