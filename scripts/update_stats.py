@@ -20,9 +20,9 @@ MONO_FONT = "'Cascadia Code','JetBrains Mono',Consolas,ui-monospace,SFMono-Regul
 EASE = 'calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"'
 EASE_SWEEP = 'calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1"'
 
-HEX_PATTERN = """<pattern id="viperHex" width="48" height="41.57" patternUnits="userSpaceOnUse">
-      <path d="M 12 0 L 36 0 L 48 20.78 L 36 41.57 L 12 41.57 L 0 20.78 Z M 48 20.78 L 60 20.78 M -12 20.78 L 0 20.78"
-            fill="none" stroke="#00ff66" stroke-width="0.7" stroke-opacity="0.16"/>
+HEX_PATTERN = """<pattern id="viperHex" width="60" height="34.64" patternUnits="userSpaceOnUse">
+      <path d="M 10 0 L 30 0 L 40 17.32 L 30 34.64 L 10 34.64 L 0 17.32 Z M 40 17.32 L 60 17.32 M 60 17.32 L 70 0 M 60 17.32 L 70 34.64"
+            fill="none" stroke="#00ff66" stroke-width="0.95" stroke-opacity="0.30"/>
     </pattern>"""
 
 USERNAME = os.environ.get("GH_USERNAME", "prioraj")
@@ -196,9 +196,10 @@ def render_server_stats(stats, updated_str):
       <stop offset="0%" stop-color="#00ff66" stop-opacity="0.65"/>
       <stop offset="100%" stop-color="#12b854" stop-opacity="0.55"/>
     </linearGradient>
-    <radialGradient id="hxSS" cx="85%" cy="15%" r="55%">
-      <stop offset="0%" stop-color="#fff" stop-opacity="0.75"/>
-      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    <radialGradient id="hxSS" cx="85%" cy="18%" r="72%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.95"/>
+      <stop offset="65%" stop-color="#fff" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0.08"/>
     </radialGradient>
     {HEX_PATTERN}
     <mask id="hxMaskSS"><rect width="412" height="270" fill="url(#hxSS)"/></mask>
@@ -209,7 +210,7 @@ def render_server_stats(stats, updated_str):
   <g clip-path="url(#clSS)">
     <rect width="412" height="270" fill="url(#bgSS)"/>
     <rect width="412" height="270" fill="url(#viperHex)" mask="url(#hxMaskSS)">
-      <animate attributeName="opacity" values="0.3;0.8;0.3" dur="6.8s" {EASE} repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.45;0.95;0.45" dur="6.8s" {EASE} repeatCount="indefinite"/>
     </rect>
   </g>
   <path d="M 14 1 L 398 1 L 411 14 L 411 256 L 398 269 L 14 269 L 1 256 L 1 14 Z" fill="none" stroke="url(#bdSS)" stroke-width="1.4"/>
@@ -298,9 +299,10 @@ def render_top_langs(stats, updated_str):
       <stop offset="50%" stop-color="#ffffff" stop-opacity="0.38"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
-    <radialGradient id="hxTL" cx="15%" cy="85%" r="58%">
-      <stop offset="0%" stop-color="#fff" stop-opacity="0.8"/>
-      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    <radialGradient id="hxTL" cx="15%" cy="82%" r="74%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.95"/>
+      <stop offset="65%" stop-color="#fff" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0.08"/>
     </radialGradient>
     {HEX_PATTERN}
     <mask id="hxMaskTL"><rect width="412" height="270" fill="url(#hxTL)"/></mask>
@@ -314,7 +316,7 @@ def render_top_langs(stats, updated_str):
   <g clip-path="url(#clTL)">
     <rect width="412" height="270" fill="url(#bgTL)"/>
     <rect width="412" height="270" fill="url(#viperHex)" mask="url(#hxMaskTL)">
-      <animate attributeName="opacity" values="0.3;0.8;0.3" dur="6.8s" begin="2.0s" {EASE} repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.45;0.95;0.45" dur="6.8s" begin="2.0s" {EASE} repeatCount="indefinite"/>
     </rect>
   </g>
   <path d="M 14 1 L 398 1 L 411 14 L 411 256 L 398 269 L 14 269 L 1 256 L 1 14 Z" fill="none" stroke="url(#bdTL)" stroke-width="1.4"/>

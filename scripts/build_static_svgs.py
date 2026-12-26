@@ -18,9 +18,9 @@ EASE_SWEEP = 'calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1"'
 c600 = VectorFont(os.path.join(FONT_DIR, "Cinzel-600.ttf"))
 c700 = VectorFont(os.path.join(FONT_DIR, "Cinzel-700.ttf"))
 
-HEX_PATTERN = """<pattern id="viperHex" width="48" height="41.57" patternUnits="userSpaceOnUse">
-      <path d="M 12 0 L 36 0 L 48 20.78 L 36 41.57 L 12 41.57 L 0 20.78 Z M 48 20.78 L 60 20.78 M -12 20.78 L 0 20.78"
-            fill="none" stroke="#00ff66" stroke-width="0.7" stroke-opacity="0.16"/>
+HEX_PATTERN = """<pattern id="viperHex" width="60" height="34.64" patternUnits="userSpaceOnUse">
+      <path d="M 10 0 L 30 0 L 40 17.32 L 30 34.64 L 10 34.64 L 0 17.32 Z M 40 17.32 L 60 17.32 M 60 17.32 L 70 0 M 60 17.32 L 70 34.64"
+            fill="none" stroke="#00ff66" stroke-width="0.95" stroke-opacity="0.32"/>
     </pattern>"""
 
 
@@ -61,9 +61,9 @@ def build_player_card():
       <stop offset="100%" stop-color="#12b854" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="hexFade" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fff" stop-opacity="0.8"/>
-      <stop offset="45%" stop-color="#fff" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#fff" stop-opacity="0.65"/>
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.95"/>
+      <stop offset="48%" stop-color="#fff" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0.9"/>
     </linearGradient>
     <linearGradient id="scanV" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#00ff66" stop-opacity="0"/>
@@ -80,7 +80,7 @@ def build_player_card():
   <g clip-path="url(#cardClip)">
     <rect width="840" height="306" fill="url(#cardBg)"/>
     <rect width="840" height="306" fill="url(#viperHex)" mask="url(#hexMask)">
-      <animate attributeName="opacity" values="0.35;0.9;0.35" dur="6.4s" {EASE} repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="6.4s" {EASE} repeatCount="indefinite"/>
     </rect>
     <rect width="840" height="306" fill="url(#glowLeft)">
       <animate attributeName="opacity" values="0.65;1;0.65" dur="5.6s" {EASE} repeatCount="indefinite"/>
@@ -204,9 +204,10 @@ def build_quest(is_ff):
       <stop offset="0%" stop-color="{top_stroke}" stop-opacity="0.18"/>
       <stop offset="100%" stop-color="{top_stroke}" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="hxFade" cx="{hex_cx}" cy="82%" r="58%">
-      <stop offset="0%" stop-color="#fff" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    <radialGradient id="hxFade" cx="{hex_cx}" cy="76%" r="72%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="65%" stop-color="#fff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0.1"/>
     </radialGradient>
     {HEX_PATTERN}
     <mask id="hxMask"><rect width="412" height="270" fill="url(#hxFade)"/></mask>
@@ -218,7 +219,7 @@ def build_quest(is_ff):
   <g clip-path="url(#cl)">
     <rect width="412" height="270" fill="url(#bg)"/>
     <rect width="412" height="270" fill="url(#viperHex)" mask="url(#hxMask)">
-      <animate attributeName="opacity" values="0.3;0.85;0.3" dur="6.2s" begin="{sweep_begin}" {EASE} repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.45;0.95;0.45" dur="6.2s" begin="{sweep_begin}" {EASE} repeatCount="indefinite"/>
     </rect>
     <rect width="412" height="270" fill="url(#gl)">
       <animate attributeName="opacity" values="0.65;1;0.65" dur="5.6s" begin="{sweep_begin}" {EASE} repeatCount="indefinite"/>
