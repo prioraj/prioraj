@@ -17,7 +17,7 @@
 <p align="center">
   <a href="https://www.linkedin.com/in/prioraj-sinha/"><img src="assets/badge-linkedin.svg" height="32" alt="LinkedIn" /></a>
   &nbsp;&nbsp;
-  <a href="mailto:prxvoidborn@gmail.com"><img src="https://img.shields.io/badge/Email-Contact-070a08?style=for-the-badge&logo=gmail&logoColor=00ff66&labelColor=0f1c13" height="32" alt="Email Prioraj" /></a>
+  <a href="mailto:prxvoidborn@gmail.com"><img src="assets/badge-email.svg" height="32" alt="Email Prioraj" /></a>
 </p>
 
 <p align="center">
@@ -58,13 +58,18 @@
 </p>
 
 <p align="center">
-  <img width="49%" src="assets/quest-forenfuse.svg" alt="ForenFuse — Private AI Research (89.4% ACC, 96.1% AUC, 41.8% IoU on CASIA v2)" />&nbsp;
-  <a href="https://github.com/prioraj/Projects/tree/main/PrismNest"><img width="49%" src="assets/quest-prismnest.svg" alt="PrismNest — Public Web App (PHP, JS, HTML/CSS, Firebase)" /></a>
+  <a href="https://github.com/prioraj/VoidLink"><img width="49%" src="assets/quest-voidlink.svg" alt="VoidLink — Public LAN Remote Desktop, System Monitor & File Transfer (Python, Java, DXGI, OpenCV, TLS pinning)" /></a>&nbsp;
+  <a href="https://github.com/prioraj/elemental-reaction-simulator"><img width="49%" src="assets/quest-elemental.svg" alt="Elemental Reaction Simulator — Public 3D WebGL2 Simulator (Three.js, Vite, Electron)" /></a>
 </p>
 
 <p align="center">
-  <sub><strong>ForenFuse</strong> (private): multi-branch image forgery detection — 89.4% ACC, 96.1% AUC, 41.8% IoU on CASIA v2.</sub><br>
-  <sub><strong><a href="https://github.com/prioraj/Projects/tree/main/PrismNest">PrismNest</a></strong> (public): creative social feed web app · <strong><a href="https://github.com/prioraj/Computer-Graphics-Labs">Computer-Graphics-Labs</a></strong>: notebooks &amp; OpenGL C++ labs.</sub>
+  <img width="49%" src="assets/quest-forenfuse.svg" alt="ForenFuse — Private AI Research (89.4% ACC, 96.1% AUC, 41.8% IoU on CASIA v2)" />&nbsp;
+  <img width="49%" src="assets/quest-prismnest.svg" alt="PrismNest — Private Web App (PHP, JS, HTML/CSS, Firebase)" />
+</p>
+
+<p align="center">
+  <sub><strong>Public:</strong> <a href="https://github.com/prioraj/VoidLink">VoidLink</a> (LAN remote desktop &amp; file transfer) · <a href="https://github.com/prioraj/elemental-reaction-simulator">elemental-reaction-simulator</a> (3D Three.js WebGL2) · <a href="https://github.com/prioraj/Computer-Graphics-Labs">Computer-Graphics-Labs</a> (notebooks &amp; OpenGL C++ labs).</sub><br>
+  <sub><strong>Private:</strong> ForenFuse (89.4% ACC, 96.1% AUC, 41.8% IoU on CASIA v2) · PrismNest (creative social feed web app).</sub>
 </p>
 
 <br>

@@ -218,8 +218,8 @@ def render_server_stats(stats, updated_str):
   {''.join(tile_svgs)}
 
   <line x1="22" y1="230" x2="390" y2="230" stroke="#1e3326" stroke-width="1"/>
-  <text x="24" y="252" fill="#6d8074" font-family="{MONO_FONT}" font-size="11.5" letter-spacing="0.5">@{USERNAME}  //  GITHUB</text>
-  <text x="388" y="252" text-anchor="end" fill="#6d8074" font-family="{MONO_FONT}" font-size="11.5">{updated_str}</text>
+  <text x="24" y="252" fill="#94a89e" font-family="{MONO_FONT}" font-size="11.5" letter-spacing="0.5">@{USERNAME}  //  GITHUB</text>
+  <text x="388" y="252" text-anchor="end" fill="#94a89e" font-family="{MONO_FONT}" font-size="11.5">{updated_str}</text>
 </svg>
 """
 
@@ -264,7 +264,7 @@ def render_top_langs(stats, updated_str):
 
     if not top:
         legend.append(
-            f'<text x="206" y="148" text-anchor="middle" fill="#6d8074" font-family="{MONO_FONT}" font-size="13">NO PUBLIC CODE YET</text>'
+            f'<text x="206" y="148" text-anchor="middle" fill="#94a89e" font-family="{MONO_FONT}" font-size="13">NO PUBLIC CODE YET</text>'
         )
 
     footer_left = f"PUBLIC + {'/'.join(added_extra)}" if added_extra else "PUBLIC CODE"
@@ -314,8 +314,8 @@ def render_top_langs(stats, updated_str):
   {''.join(legend)}
 
   <line x1="22" y1="230" x2="390" y2="230" stroke="#1e3326" stroke-width="1"/>
-  <text x="24" y="252" fill="#6d8074" font-family="{MONO_FONT}" font-size="11.5" letter-spacing="0.4">{footer_left} · EXCL. IPYNB</text>
-  <text x="388" y="252" text-anchor="end" fill="#6d8074" font-family="{MONO_FONT}" font-size="11.5">{updated_str}</text>
+  <text x="24" y="252" fill="#94a89e" font-family="{MONO_FONT}" font-size="11.5" letter-spacing="0.4">{footer_left} · EXCL. IPYNB</text>
+  <text x="388" y="252" text-anchor="end" fill="#94a89e" font-family="{MONO_FONT}" font-size="11.5">{updated_str}</text>
 </svg>
 """
 
@@ -368,7 +368,7 @@ def render_activity_grid(stats, updated_str):
                     last_month = m_num
                     if col >= 2:
                         month_labels.append(
-                            f'<text x="{x:.1f}" y="71" fill="#72f29c" fill-opacity="0.8" font-family="{MONO_FONT}" font-size="11" letter-spacing="0.4">{month_names[m_num]}</text>'
+                            f'<text x="{x:.1f}" y="71" fill="#98f7b8" fill-opacity="0.95" font-family="{MONO_FONT}" font-size="11" letter-spacing="0.4">{month_names[m_num]}</text>'
                         )
         for d in days:
             wd = int(d.get("weekday", 0))
@@ -437,9 +437,9 @@ def render_activity_grid(stats, updated_str):
   <polygon points="24,29 29,24 34,29 29,34" fill="#00ff66"/>
   {c700.to_path("ACTIVITY MATRIX", 44, 34, 13.5, "#00ff66", letter_spacing=1.8)}
   {c600.to_path(f"{total_contribs} CONTRIBUTIONS", 252, 34, 12.2, "#b8f5cc", letter_spacing=1.1)}
-  <text x="686" y="33" text-anchor="end" fill="#6d8074" font-family="{MONO_FONT}" font-size="11">LESS</text>
+  <text x="686" y="33" text-anchor="end" fill="#94a89e" font-family="{MONO_FONT}" font-size="11">LESS</text>
   {''.join(legend_swatches)}
-  <text x="784" y="33" fill="#6d8074" font-family="{MONO_FONT}" font-size="11">MORE</text>
+  <text x="784" y="33" fill="#94a89e" font-family="{MONO_FONT}" font-size="11">MORE</text>
 
   <line x1="24" y1="50" x2="816" y2="50" stroke="#1e3326" stroke-width="1.2"/>
 
@@ -453,8 +453,8 @@ def render_activity_grid(stats, updated_str):
   </g>
 
   <line x1="24" y1="198" x2="816" y2="198" stroke="#1e3326" stroke-width="1"/>
-  <text x="24" y="220" fill="#6d8074" font-family="{MONO_FONT}" font-size="12" letter-spacing="0.6">ACTIVE DAYS: {active_count}  //  AUTO-SYNCED DAILY</text>
-  <text x="816" y="220" text-anchor="end" fill="#6d8074" font-family="{MONO_FONT}" font-size="12">UPD {updated_str}</text>
+  <text x="24" y="220" fill="#94a89e" font-family="{MONO_FONT}" font-size="12" letter-spacing="0.6">ACTIVE DAYS: {active_count}  //  AUTO-SYNCED DAILY</text>
+  <text x="816" y="220" text-anchor="end" fill="#94a89e" font-family="{MONO_FONT}" font-size="12">UPD {updated_str}</text>
 </svg>
 """
 

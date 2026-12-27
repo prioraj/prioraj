@@ -131,7 +131,7 @@ def build_player_card():
   {''.join(stat_svg)}
 
   <line x1="28" y1="266" x2="812" y2="266" stroke="#1e3326" stroke-width="1"/>
-  <text x="32" y="288" fill="#6d8074" font-family="{MONO_FONT}" font-size="12" letter-spacing="0.8">UID: 235229556  //  REGION: GITHUB  //  MODE: BUILD &amp; EXPLORE</text>
+  <text x="32" y="288" fill="#94a89e" font-family="{MONO_FONT}" font-size="12" letter-spacing="0.8">UID: 235229556  //  REGION: GITHUB  //  MODE: BUILD &amp; EXPLORE</text>
 
   <g transform="translate(744,279)">
     <rect x="0" y="0" width="14" height="6" rx="1.5" fill="#00ff66">
@@ -151,40 +151,28 @@ def build_player_card():
 """
 
 
-def build_quest(is_ff):
-    title = "FORENFUSE" if is_ff else "PRISMNEST"
-    tag = "QUEST 01 // RESEARCH" if is_ff else "QUEST 02 // WEB APP"
-    badge = "PRIVATE" if is_ff else "PUBLIC"
-    accent = "#22e56b" if is_ff else "#00ff66"
-    top_stroke = "#12b854" if is_ff else "#00ff66"
-    bg_a = "#080b09" if is_ff else "#070a08"
-    bg_b = "#111914" if is_ff else "#0f1511"
-    bcol = "#12b854" if is_ff else "#1fd660"
-    btxt = "#b8f5cc" if is_ff else "#c8facc"
-    sweep_begin = "0s" if is_ff else "3.8s"
-    l1 = "Multi-branch feature fusion for image" if is_ff else "Creative social feed platform built"
-    l2 = "manipulation detection &amp; localization." if is_ff else "for artists with feeds, profiles &amp; auth."
-    stack = "PyTorch · ConvNeXtV2 · SwinV2 · DINOv2" if is_ff else "PHP · JavaScript · HTML/CSS · Firebase"
-    pills = (
-        [
-            (24, 108, "89.4% ACC", "#00ff66", "#72f29c"),
-            (140, 108, "96.1% AUC", "#12b854", "#5ef08e"),
-            (256, 108, "41.8% IoU", "#5cff8a", "#98f7b8"),
-        ]
-        if is_ff
-        else [
-            (24, 118, "SOCIAL FEED", "#00ff66", "#72f29c"),
-            (150, 102, "PROFILES", "#12b854", "#5ef08e"),
-            (260, 126, "OPEN SRC ↗", "#5cff8a", "#98f7b8"),
-        ]
-    )
+def build_quest(cfg):
+    title = cfg["title"]
+    tag = cfg["tag"]
+    badge = cfg["badge"]
+    accent = cfg["accent"]
+    top_stroke = cfg["top_stroke"]
+    bg_a = cfg["bg_a"]
+    bg_b = cfg["bg_b"]
+    bcol = cfg["bcol"]
+    btxt = cfg["btxt"]
+    sweep_begin = cfg["sweep_begin"]
+    l1 = cfg["l1"]
+    l2 = cfg["l2"]
+    stack = cfg["stack"]
+    pills = cfg["pills"]
+    glow_cx = cfg["glow_cx"]
+    aria = cfg["aria"]
     pill_svgs = [
         f'<rect x="{px}" y="178" width="{pw}" height="30" rx="5" fill="{pbg}" fill-opacity="0.12" stroke="{pbg}" stroke-opacity="0.45" stroke-width="1"/>'
         f'<text x="{px + pw / 2}" y="198" text-anchor="middle" fill="{pfg}" font-family="{MONO_FONT}" font-size="12" font-weight="600">{pt}</text>'
         for px, pw, pt, pbg, pfg in pills
     ]
-    aria = "ForenFuse — Private AI Research Quest Card" if is_ff else "PrismNest — Open Source Web App Quest Card"
-    hex_cx = "86%" if is_ff else "14%"
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="412" height="270" viewBox="0 0 412 270" role="img" aria-label="{aria}">
   <defs>
@@ -197,7 +185,7 @@ def build_quest(is_ff):
       <stop offset="55%" stop-color="#1e3326" stop-opacity="0.6"/>
       <stop offset="100%" stop-color="#1fd660" stop-opacity="0.45"/>
     </linearGradient>
-    <radialGradient id="gl" cx="{'15%' if is_ff else '85%'}" cy="15%" r="55%">
+    <radialGradient id="gl" cx="{glow_cx}" cy="15%" r="55%">
       <stop offset="0%" stop-color="{top_stroke}" stop-opacity="0.18"/>
       <stop offset="100%" stop-color="{top_stroke}" stop-opacity="0"/>
     </radialGradient>
@@ -237,14 +225,107 @@ def build_quest(is_ff):
   {''.join(pill_svgs)}
 
   <line x1="24" y1="226" x2="388" y2="226" stroke="#1e3326" stroke-width="1"/>
-  <text x="24" y="250" fill="#72f29c" fill-opacity="0.85" font-family="{MONO_FONT}" font-size="12.2" letter-spacing="0.3">{stack}</text>
+  <text x="24" y="250" fill="#c8e8d4" font-family="{MONO_FONT}" font-size="12.2" letter-spacing="0.3">{stack}</text>
 </svg>
 """
 
 
+QUESTS = {
+    "quest-voidlink.svg": {
+        "title": "VOIDLINK",
+        "tag": "QUEST 01 // SYSTEMS",
+        "badge": "PUBLIC",
+        "accent": "#00ff66",
+        "top_stroke": "#00ff66",
+        "bg_a": "#070a08",
+        "bg_b": "#0f1511",
+        "bcol": "#1fd660",
+        "btxt": "#c8facc",
+        "sweep_begin": "0s",
+        "glow_cx": "15%",
+        "l1": "LAN remote desktop, system monitor &amp;",
+        "l2": "chunked file transfer for Win &amp; Android.",
+        "stack": "Python · Java · DXGI · OpenCV · Camera2",
+        "pills": [
+            (24, 126, "REMOTE DESK", "#00ff66", "#72f29c"),
+            (158, 108, "TLS PIN", "#12b854", "#5ef08e"),
+            (274, 114, "OPEN SRC ↗", "#5cff8a", "#98f7b8"),
+        ],
+        "aria": "VoidLink — Public LAN Remote Desktop &amp; File Transfer Quest Card",
+    },
+    "quest-elemental.svg": {
+        "title": "ELEMENTAL SIM",
+        "tag": "QUEST 02 // 3D GRAPHICS",
+        "badge": "PUBLIC",
+        "accent": "#22e56b",
+        "top_stroke": "#12b854",
+        "bg_a": "#080b09",
+        "bg_b": "#111914",
+        "bcol": "#1fd660",
+        "btxt": "#c8facc",
+        "sweep_begin": "2.4s",
+        "glow_cx": "85%",
+        "l1": "Interactive 3D elemental reaction",
+        "l2": "simulator rendered in real-time WebGL2.",
+        "stack": "JavaScript · Three.js · Vite · Electron",
+        "pills": [
+            (24, 108, "THREE.JS", "#00ff66", "#72f29c"),
+            (140, 102, "WEBGL2", "#12b854", "#5ef08e"),
+            (250, 138, "OPEN SRC ↗", "#5cff8a", "#98f7b8"),
+        ],
+        "aria": "Elemental Reaction Simulator — Public 3D WebGL2 Quest Card",
+    },
+    "quest-forenfuse.svg": {
+        "title": "FORENFUSE",
+        "tag": "QUEST 03 // RESEARCH",
+        "badge": "PRIVATE",
+        "accent": "#22e56b",
+        "top_stroke": "#12b854",
+        "bg_a": "#080b09",
+        "bg_b": "#111914",
+        "bcol": "#12b854",
+        "btxt": "#b8f5cc",
+        "sweep_begin": "4.2s",
+        "glow_cx": "15%",
+        "l1": "Multi-branch feature fusion for image",
+        "l2": "manipulation detection &amp; localization.",
+        "stack": "PyTorch · ConvNeXtV2 · SwinV2 · DINOv2",
+        "pills": [
+            (24, 108, "89.4% ACC", "#00ff66", "#72f29c"),
+            (140, 108, "96.1% AUC", "#12b854", "#5ef08e"),
+            (256, 108, "41.8% IoU", "#5cff8a", "#98f7b8"),
+        ],
+        "aria": "ForenFuse — Private AI Research Quest Card",
+    },
+    "quest-prismnest.svg": {
+        "title": "PRISMNEST",
+        "tag": "QUEST 04 // WEB APP",
+        "badge": "PRIVATE",
+        "accent": "#00ff66",
+        "top_stroke": "#00ff66",
+        "bg_a": "#070a08",
+        "bg_b": "#0f1511",
+        "bcol": "#12b854",
+        "btxt": "#b8f5cc",
+        "sweep_begin": "6.0s",
+        "glow_cx": "85%",
+        "l1": "Creative social feed platform built",
+        "l2": "for artists with feeds, profiles &amp; auth.",
+        "stack": "PHP · JavaScript · HTML/CSS · Firebase",
+        "pills": [
+            (24, 118, "SOCIAL FEED", "#00ff66", "#72f29c"),
+            (150, 102, "PROFILES", "#12b854", "#5ef08e"),
+            (260, 126, "FIREBASE", "#5cff8a", "#98f7b8"),
+        ],
+        "aria": "PrismNest — Private Social Feed Web App Quest Card",
+    },
+}
+
+
 def build_heading(text, accent="#00ff66", delay="0s"):
     w = c700.measure(text, 18.5, 3.0)
-    lx = 34 + w + 18
+    pill_w = 34 + w + 18
+    lx = pill_w + 14
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="36" viewBox="0 0 840 36" role="img" aria-label="{text}">
   <defs>
     <linearGradient id="hg" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -259,8 +340,9 @@ def build_heading(text, accent="#00ff66", delay="0s"):
     </linearGradient>
     <clipPath id="hlClip"><rect x="{lx:.1f}" y="15" width="{840 - lx:.1f}" height="6"/></clipPath>
   </defs>
-  <polygon points="4,18 12,10 20,18 12,26" fill="{accent}"/>
-  {c700.to_path(text, 34, 24.5, 18.5, "#f0f5f1", letter_spacing=3.0)}
+  <rect x="0.75" y="1.75" width="{pill_w:.1f}" height="32.5" rx="6" fill="#090f0c" stroke="#1e3326" stroke-width="1.2"/>
+  <polygon points="10,18 17,11 24,18 17,25" fill="{accent}"/>
+  {c700.to_path(text, 36, 24.5, 18.5, "#f0f5f1", letter_spacing=3.0)}
   <rect x="{lx:.1f}" y="17.5" width="{840 - lx:.1f}" height="1.4" fill="url(#hg)"/>
   <g clip-path="url(#hlClip)">
     <rect x="{lx - 100:.1f}" y="16.8" width="100" height="2.8" rx="1.4" fill="url(#glint)">
@@ -275,13 +357,13 @@ def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     files = {
         "player-card.svg": build_player_card(),
-        "quest-forenfuse.svg": build_quest(True),
-        "quest-prismnest.svg": build_quest(False),
         "heading-loadout.svg": build_heading("LOADOUT", "#00ff66", "0s"),
         "heading-builds.svg": build_heading("ACTIVE BUILDS", "#22e56b", "1.4s"),
         "heading-stats.svg": build_heading("SERVER STATS", "#00ff66", "2.8s"),
         "heading-comms.svg": build_heading("COMMS", "#22e56b", "4.2s"),
     }
+    for name, cfg in QUESTS.items():
+        files[name] = build_quest(cfg)
     for name, content in files.items():
         path = os.path.join(OUT_DIR, name)
         with open(path, "w", encoding="utf-8") as f:
