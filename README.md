@@ -16,12 +16,12 @@
 
 <p align="center">
   <a href="https://www.linkedin.com/in/prioraj-sinha/"><img src="assets/badge-linkedin.svg" height="32" alt="LinkedIn" /></a>
-  &nbsp;
-  <a href="mailto:prxvoidborn@gmail.com"><img src="https://img.shields.io/badge/Email-prxvoidborn%40gmail.com-070a08?style=for-the-badge&logo=gmail&logoColor=00ff66&labelColor=0f1c13" height="32" alt="Email Prioraj" /></a>
-  &nbsp;
-  <a href="https://discord.com/users/1058604519593877586"><img src="https://img.shields.io/badge/Discord-Profile-070a08?style=for-the-badge&logo=discord&logoColor=5ef08e&labelColor=0f1c13" height="32" alt="Discord" /></a>
-  &nbsp;
-  <a href="https://steamcommunity.com/profiles/76561199439836956/"><img src="https://img.shields.io/badge/Steam-Warlock-070a08?style=for-the-badge&logo=steam&logoColor=00ff66&labelColor=0f1c13" height="32" alt="Steam — Warlock" /></a>
+  &nbsp;&nbsp;
+  <a href="mailto:prxvoidborn@gmail.com"><img src="https://img.shields.io/badge/Email-Contact-070a08?style=for-the-badge&logo=gmail&logoColor=00ff66&labelColor=0f1c13" height="32" alt="Email Prioraj" /></a>
+</p>
+
+<p align="center">
+  <sub>CSE student focused on computer vision, image forensics &amp; full-stack web apps · <code>prxvoidborn@gmail.com</code></sub>
 </p>
 
 <br>
@@ -63,7 +63,8 @@
 </p>
 
 <p align="center">
-  <sub>Also public: <a href="https://github.com/prioraj/Computer-Graphics-Labs"><code>Computer-Graphics-Labs</code></a> — executed Jupyter notebooks with inline diagrams &amp; OpenGL C++ labs.</sub>
+  <sub><strong>ForenFuse</strong> (private): multi-branch image forgery detection — 89.4% ACC, 96.1% AUC, 41.8% IoU on CASIA v2.</sub><br>
+  <sub><strong><a href="https://github.com/prioraj/Projects/tree/main/PrismNest">PrismNest</a></strong> (public): creative social feed web app · <strong><a href="https://github.com/prioraj/Computer-Graphics-Labs">Computer-Graphics-Labs</a></strong>: notebooks &amp; OpenGL C++ labs.</sub>
 </p>
 
 <br>
@@ -99,19 +100,19 @@
 <br>
 
 <div align="center">
-  <a href="https://www.linkedin.com/in/prioraj-sinha/"><img width="36" height="36" src="assets/icon-linkedin.svg" alt="LinkedIn" /></a>
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/prioraj"><img width="36" height="36" src="https://cdn.simpleicons.org/github/5ef08e" alt="GitHub" /></a>
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="mailto:prxvoidborn@gmail.com"><img width="36" height="36" src="https://cdn.simpleicons.org/gmail/00ff66" alt="Gmail" /></a>
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://discord.com/users/1058604519593877586"><img width="36" height="36" src="https://cdn.simpleicons.org/discord/12b854" alt="Discord" /></a>
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://steamcommunity.com/profiles/76561199439836956/"><img width="36" height="36" src="https://cdn.simpleicons.org/steam/00ff66" alt="Steam" /></a>
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://www.facebook.com/UV.Prioraj"><img width="36" height="36" src="https://cdn.simpleicons.org/facebook/12b854" alt="Facebook" /></a>
+  <a href="https://www.linkedin.com/in/prioraj-sinha/"><img width="32" height="32" src="assets/icon-linkedin.svg" alt="LinkedIn" /></a>
+  &nbsp;&nbsp;
+  <a href="https://github.com/prioraj"><img width="32" height="32" src="https://cdn.simpleicons.org/github/5ef08e" alt="GitHub" /></a>
+  &nbsp;&nbsp;
+  <a href="mailto:prxvoidborn@gmail.com"><img width="32" height="32" src="https://cdn.simpleicons.org/gmail/00ff66" alt="Gmail" /></a>
+  &nbsp;&nbsp;
+  <a href="https://discord.com/users/1058604519593877586"><img width="32" height="32" src="https://cdn.simpleicons.org/discord/12b854" alt="Discord" /></a>
+  &nbsp;&nbsp;
+  <a href="https://steamcommunity.com/profiles/76561199439836956/"><img width="32" height="32" src="https://cdn.simpleicons.org/steam/00ff66" alt="Steam" /></a>
+  &nbsp;&nbsp;
+  <a href="https://www.facebook.com/UV.Prioraj"><img width="32" height="32" src="https://cdn.simpleicons.org/facebook/12b854" alt="Facebook" /></a>
 </div>
 
 <br>
 
-<p align="center"><sub><code>// powered by coffee, late-night builds &amp; boss fights</code></sub></p>
+<p align="center"><sub><code>// coffee, late-night builds &amp; boss fights</code></sub></p>

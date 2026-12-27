@@ -42,7 +42,7 @@ LANG_COLORS = {
 DEFAULT_COLOR = "#9ca3af"
 
 HEAT_COLORS = {
-    0: "#111713",
+    0: "#18241c",
     1: "#0a3d20",
     2: "#0c8c3f",
     3: "#1fd660",
@@ -392,7 +392,7 @@ def render_activity_grid(stats, updated_str):
         for col in range(53):
             x = grid_x + col * pitch
             for wd in range(7):
-                rects.append(f'<rect x="{x:.1f}" y="{grid_y + wd * pitch:.1f}" width="{cell}" height="{cell}" rx="2.5" fill="#111713"/>')
+                rects.append(f'<rect x="{x:.1f}" y="{grid_y + wd * pitch:.1f}" width="{cell}" height="{cell}" rx="2.5" fill="#18241c"/>')
 
     legend_swatches = [
         f'<rect x="{696 + i * 16}" y="22" width="12" height="12" rx="2.5" fill="{HEAT_COLORS[i]}"/>' for i in range(5)
