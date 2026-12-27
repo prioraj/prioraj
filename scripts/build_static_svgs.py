@@ -26,18 +26,18 @@ HEX_PATTERN = """<pattern id="viperHex" width="60" height="34.64" patternUnits="
 
 def build_player_card():
     rows = [
-        ("CLASS", "Developer &amp; AI Researcher", "#f0f5f1"),
-        ("SUBCLASS", "Artist  •  Gamer", "#f0f5f1"),
-        ("FOCUS", "Computer Vision &amp; Forensics", "#f0f5f1"),
-        ("LOADOUT", "Python · PyTorch · C · JS · PHP", "#f0f5f1"),
-        ("QUEST", "ForenFuse  &amp;  PrismNest", "#5ef08e"),
+        ("CLASS", "Developer &amp; Game Creator", "#f0f5f1"),
+        ("SUBCLASS", "Novelist  •  Guitarist  •  Gamer", "#f0f5f1"),
+        ("FOCUS", "3D Graphics, Games &amp; Web", "#f0f5f1"),
+        ("LOADOUT", "Python · JS · Three.js · C · PHP", "#f0f5f1"),
+        ("QUEST", "VoidLink  &amp;  Elemental Sim", "#5ef08e"),
     ]
     stat_svg = []
     for idx, (k, v, col) in enumerate(rows):
         y = 104 + idx * 34
         stat_svg.append(c600.to_path(k, 488, y, 12.2, "#72f29c", letter_spacing=1.2))
         stat_svg.append(
-            f'<text x="598" y="{y}" fill="{col}" font-family="{UI_FONT}" font-size="15.2" font-weight="500">{v}</text>'
+            f'<text x="596" y="{y}" fill="{col}" font-family="{UI_FONT}" font-size="14.5" font-weight="500">{v}</text>'
         )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="306" viewBox="0 0 840 306" role="img" aria-label="Prioraj Sinha — @prioraj // Voidborn Player Profile">
@@ -112,18 +112,18 @@ def build_player_card():
 
   {c700.to_path("PRIORAJ SINHA", 32, 114, 34, "#f0f5f1", letter_spacing=2.0)}
   {c600.to_path("@PRIORAJ  //  VOIDBORN", 34, 144, 13.5, "#22e56b", letter_spacing=1.6)}
-  <text x="34" y="180" fill="#cbd5e1" font-family="{UI_FONT}" font-size="15.5">Building vision models, web apps,</text>
-  <text x="34" y="203" fill="#cbd5e1" font-family="{UI_FONT}" font-size="15.5">and dark-mode interfaces.</text>
+  <text x="34" y="180" fill="#cbd5e1" font-family="{UI_FONT}" font-size="15.5">Building 3D graphics, indie games,</text>
+  <text x="34" y="203" fill="#cbd5e1" font-family="{UI_FONT}" font-size="15.5">handy tools, and dark-mode interfaces.</text>
 
   <g font-family="{UI_FONT}" font-size="12" font-weight="600" letter-spacing="0.8">
     <rect x="32" y="220" width="128" height="30" rx="6" fill="#1fd660" fill-opacity="0.12" stroke="#00ff66" stroke-opacity="0.5" stroke-width="1"/>
-    <text x="96" y="239.5" text-anchor="middle" fill="#72f29c">CSE STUDENT</text>
+    <text x="96" y="239.5" text-anchor="middle" fill="#72f29c">3D &amp; GAME DEV</text>
 
     <rect x="169" y="220" width="132" height="30" rx="6" fill="#12b854" fill-opacity="0.14" stroke="#22e56b" stroke-opacity="0.5" stroke-width="1"/>
-    <text x="235" y="239.5" text-anchor="middle" fill="#5ef08e">AI / CV &amp; WEB</text>
+    <text x="235" y="239.5" text-anchor="middle" fill="#5ef08e">WEB &amp; TOOLS</text>
 
     <rect x="310" y="220" width="146" height="30" rx="6" fill="#0c8c3f" fill-opacity="0.16" stroke="#5cff8a" stroke-opacity="0.45" stroke-width="1"/>
-    <text x="383" y="239.5" text-anchor="middle" fill="#98f7b8">ARTIST • GAMER</text>
+    <text x="383" y="239.5" text-anchor="middle" fill="#98f7b8">GAMER • WRITER</text>
   </g>
 
   <line x1="468" y1="74" x2="468" y2="250" stroke="#1e3326" stroke-width="1.2" stroke-dasharray="4 5"/>
