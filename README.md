@@ -11,7 +11,7 @@
 <br>
 
 <div align="center">
-  <img src="assets/player-card.svg" alt="Prioraj Sinha — @prioraj // Voidborn | CSE Student, AI/CV & Web Dev, Artist, Gamer" width="100%" />
+  <img src="assets/player-card.svg" alt="Prioraj Sinha — @prioraj // Voidborn | Developer &amp; Game Creator | 3D Graphics, Games &amp; Web | Novelist, Guitarist &amp; Gamer" width="100%" />
 </div>
 
 <p align="center">
