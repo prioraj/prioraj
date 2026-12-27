@@ -67,8 +67,28 @@
   <img width="49%" src="assets/quest-prismnest.svg" alt="PrismNest — Private Web App (PHP, JS, HTML/CSS, Firebase)" />
 </p>
 
+<table width="100%">
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <strong><a href="https://github.com/prioraj/voxeldesk">VoxelDesk</a></strong><br>
+      <sub>3D PC telemetry visualizer (City &amp; Circuit) · Three.js + FastAPI</sub><br>
+      <sub><a href="https://github.com/prioraj/voxeldesk/releases/tag/v1.1.0">Windows .exe ↗</a></sub>
+    </td>
+    <td width="34%" align="center" valign="top">
+      <strong><a href="https://github.com/prioraj/voidclip">VoidClip</a></strong><br>
+      <sub>Zero-cloud LAN clipboard sync with TLS pinning &amp; QR pairing</sub><br>
+      <sub><a href="https://github.com/prioraj/voidclip/releases/tag/v1.0.0">Win .exe + Android .apk ↗</a></sub>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <strong><a href="https://github.com/prioraj/deskpulse">DeskPulse</a></strong><br>
+      <sub>Always-on-top hardware &amp; network HUD overlay · PyQt6</sub><br>
+      <sub><a href="https://github.com/prioraj/deskpulse/releases/tag/v1.0.0">Windows .exe ↗</a></sub>
+    </td>
+  </tr>
+</table>
+
 <p align="center">
-  <sub><strong>Public:</strong> <a href="https://github.com/prioraj/VoidLink">VoidLink</a> (LAN remote desktop &amp; file transfer) · <a href="https://github.com/prioraj/elemental-reaction-simulator">elemental-reaction-simulator</a> (3D Three.js WebGL2) · <a href="https://github.com/prioraj/Computer-Graphics-Labs">Computer-Graphics-Labs</a> (notebooks &amp; OpenGL C++ labs).</sub><br>
+  <sub><strong>Public:</strong> <a href="https://github.com/prioraj/VoidLink">VoidLink</a> · <a href="https://github.com/prioraj/elemental-reaction-simulator">elemental-reaction-simulator</a> · <a href="https://github.com/prioraj/voxeldesk">voxeldesk</a> · <a href="https://github.com/prioraj/voidclip">voidclip</a> · <a href="https://github.com/prioraj/deskpulse">deskpulse</a> · <a href="https://github.com/prioraj/Computer-Graphics-Labs">Computer-Graphics-Labs</a></sub><br>
   <sub><strong>Private:</strong> ForenFuse (89.4% ACC, 96.1% AUC, 41.8% IoU on CASIA v2) · PrismNest (creative social feed web app).</sub>
 </p>
 
