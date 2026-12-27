@@ -107,15 +107,15 @@
 <div align="center">
   <a href="https://www.linkedin.com/in/prioraj-sinha/"><img width="32" height="32" src="assets/icon-linkedin.svg" alt="LinkedIn" /></a>
   &nbsp;&nbsp;
-  <a href="https://github.com/prioraj"><img width="32" height="32" src="https://cdn.simpleicons.org/github/5ef08e" alt="GitHub" /></a>
+  <a href="https://github.com/prioraj"><img width="32" height="32" src="https://cdn.simpleicons.org/github/e5e5e5" alt="GitHub" /></a>
   &nbsp;&nbsp;
   <a href="mailto:prxvoidborn@gmail.com"><img width="32" height="32" src="https://cdn.simpleicons.org/gmail/00ff66" alt="Gmail" /></a>
   &nbsp;&nbsp;
-  <a href="https://discord.com/users/1058604519593877586"><img width="32" height="32" src="https://cdn.simpleicons.org/discord/12b854" alt="Discord" /></a>
+  <a href="https://discord.com/users/1058604519593877586"><img width="32" height="32" src="https://cdn.simpleicons.org/discord/e5e5e5" alt="Discord" /></a>
   &nbsp;&nbsp;
-  <a href="https://steamcommunity.com/profiles/76561199439836956/"><img width="32" height="32" src="https://cdn.simpleicons.org/steam/00ff66" alt="Steam" /></a>
+  <a href="https://steamcommunity.com/profiles/76561199439836956/"><img width="32" height="32" src="https://cdn.simpleicons.org/steam/e5e5e5" alt="Steam" /></a>
   &nbsp;&nbsp;
-  <a href="https://www.facebook.com/UV.Prioraj"><img width="32" height="32" src="https://cdn.simpleicons.org/facebook/12b854" alt="Facebook" /></a>
+  <a href="https://www.facebook.com/UV.Prioraj"><img width="32" height="32" src="https://cdn.simpleicons.org/facebook/e5e5e5" alt="Facebook" /></a>
 </div>
 
 <br>
