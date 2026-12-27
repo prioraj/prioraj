@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <sub>CSE student focused on computer vision, image forensics &amp; full-stack web apps · <code>prxvoidborn@gmail.com</code></sub>
+  <sub>Gamer, 3D graphics builder &amp; indie game dev — writing novels, playing guitar, watching anime &amp; movies, and building web apps, AI/CV &amp; LAN tools · <code>prxvoidborn@gmail.com</code></sub>
 </p>
 
 <br>
