@@ -85,10 +85,27 @@
       <sub><a href="https://github.com/prioraj/deskpulse/releases/tag/v1.0.0">Windows .exe ↗</a></sub>
     </td>
   </tr>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <strong><a href="https://github.com/prioraj/chemlab">ChemLab</a></strong><br>
+      <sub>Chemistry reaction maker, periodic table &amp; equation balancer</sub><br>
+      <sub><a href="https://github.com/prioraj/chemlab/releases/tag/v1.0.0">Windows .exe ↗</a></sub>
+    </td>
+    <td width="34%" align="center" valign="top">
+      <strong><a href="https://github.com/prioraj/imglens">ImgLens</a></strong><br>
+      <sub>Local image forensics &amp; diff studio (ELA, 2D FFT, EXIF, SSIM)</sub><br>
+      <sub><a href="https://github.com/prioraj/imglens/releases/tag/v1.1.0">Release v1.1.0 ↗</a></sub>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <strong><a href="https://github.com/prioraj/Computer-Graphics-Labs">CG Labs</a></strong><br>
+      <sub>DDA, Bresenham, Midpoint, 3D transforms &amp; OpenGL/GLUT C++</sub><br>
+      <sub><a href="https://github.com/prioraj/Computer-Graphics-Labs">Notebooks &amp; code ↗</a></sub>
+    </td>
+  </tr>
 </table>
 
 <p align="center">
-  <sub><strong>Public:</strong> <a href="https://github.com/prioraj/VoidLink">VoidLink</a> · <a href="https://github.com/prioraj/elemental-reaction-simulator">elemental-reaction-simulator</a> · <a href="https://github.com/prioraj/voxeldesk">voxeldesk</a> · <a href="https://github.com/prioraj/voidclip">voidclip</a> · <a href="https://github.com/prioraj/deskpulse">deskpulse</a> · <a href="https://github.com/prioraj/Computer-Graphics-Labs">Computer-Graphics-Labs</a></sub><br>
+  <sub><strong>Public:</strong> <a href="https://github.com/prioraj/VoidLink">VoidLink</a> · <a href="https://github.com/prioraj/elemental-reaction-simulator">elemental-reaction-simulator</a> · <a href="https://github.com/prioraj/voxeldesk">voxeldesk</a> · <a href="https://github.com/prioraj/voidclip">voidclip</a> · <a href="https://github.com/prioraj/deskpulse">deskpulse</a> · <a href="https://github.com/prioraj/chemlab">chemlab</a> · <a href="https://github.com/prioraj/imglens">imglens</a> · <a href="https://github.com/prioraj/Computer-Graphics-Labs">Computer-Graphics-Labs</a></sub><br>
   <sub><strong>Private:</strong> ForenFuse (89.4% ACC, 96.1% AUC, 41.8% IoU on CASIA v2) · PrismNest (creative social feed web app).</sub>
 </p>
 
