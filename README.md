@@ -11,7 +11,7 @@
 <br>
 
 <div align="center">
-  <img src="assets/player-card.svg" alt="Prioraj Sinha — @prioraj // Voidborn | Developer &amp; Game Creator | 3D Graphics, Games &amp; Web | Novelist, Guitarist &amp; Gamer" width="100%" />
+  <img src="assets/player-card.svg" alt="Prioraj Sinha — @prioraj // Voidborn | CSE Student, AI/CV & Web Dev, Artist, Gamer" width="100%" />
 </div>
 
 <p align="center">
@@ -67,28 +67,8 @@
   <img width="49%" src="assets/quest-prismnest.svg" alt="PrismNest — Private Web App (PHP, JS, HTML/CSS, Firebase)" />
 </p>
 
-<table width="100%">
-  <tr>
-    <td width="33%" align="center" valign="top">
-      <strong><a href="https://github.com/prioraj/voxeldesk">VoxelDesk</a></strong><br>
-      <sub>3D PC telemetry visualizer (City &amp; Circuit) · Three.js + FastAPI</sub><br>
-      <sub><a href="https://github.com/prioraj/voxeldesk/releases/tag/v1.1.0">Windows .exe ↗</a></sub>
-    </td>
-    <td width="34%" align="center" valign="top">
-      <strong><a href="https://github.com/prioraj/voidclip">VoidClip</a></strong><br>
-      <sub>Zero-cloud LAN clipboard sync with TLS pinning &amp; QR pairing</sub><br>
-      <sub><a href="https://github.com/prioraj/voidclip/releases/tag/v1.0.0">Win .exe + Android .apk ↗</a></sub>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <strong><a href="https://github.com/prioraj/deskpulse">DeskPulse</a></strong><br>
-      <sub>Always-on-top hardware &amp; network HUD overlay · PyQt6</sub><br>
-      <sub><a href="https://github.com/prioraj/deskpulse/releases/tag/v1.0.0">Windows .exe ↗</a></sub>
-    </td>
-  </tr>
-</table>
-
 <p align="center">
-  <sub><strong>Public:</strong> <a href="https://github.com/prioraj/VoidLink">VoidLink</a> · <a href="https://github.com/prioraj/elemental-reaction-simulator">elemental-reaction-simulator</a> · <a href="https://github.com/prioraj/voxeldesk">voxeldesk</a> · <a href="https://github.com/prioraj/voidclip">voidclip</a> · <a href="https://github.com/prioraj/deskpulse">deskpulse</a> · <a href="https://github.com/prioraj/Computer-Graphics-Labs">Computer-Graphics-Labs</a></sub><br>
+  <sub><strong>Public:</strong> <a href="https://github.com/prioraj/VoidLink">VoidLink</a> (LAN remote desktop &amp; file transfer) · <a href="https://github.com/prioraj/elemental-reaction-simulator">elemental-reaction-simulator</a> (3D Three.js WebGL2) · <a href="https://github.com/prioraj/Computer-Graphics-Labs">Computer-Graphics-Labs</a> (notebooks &amp; OpenGL C++ labs).</sub><br>
   <sub><strong>Private:</strong> ForenFuse (89.4% ACC, 96.1% AUC, 41.8% IoU on CASIA v2) · PrismNest (creative social feed web app).</sub>
 </p>
 
@@ -127,15 +107,15 @@
 <div align="center">
   <a href="https://www.linkedin.com/in/prioraj-sinha/"><img width="32" height="32" src="assets/icon-linkedin.svg" alt="LinkedIn" /></a>
   &nbsp;&nbsp;
-  <a href="https://github.com/prioraj"><img width="32" height="32" src="https://cdn.simpleicons.org/github/e5e5e5" alt="GitHub" /></a>
+  <a href="https://github.com/prioraj"><img width="32" height="32" src="https://cdn.simpleicons.org/github/5ef08e" alt="GitHub" /></a>
   &nbsp;&nbsp;
   <a href="mailto:prxvoidborn@gmail.com"><img width="32" height="32" src="https://cdn.simpleicons.org/gmail/00ff66" alt="Gmail" /></a>
   &nbsp;&nbsp;
-  <a href="https://discord.com/users/1058604519593877586"><img width="32" height="32" src="https://cdn.simpleicons.org/discord/e5e5e5" alt="Discord" /></a>
+  <a href="https://discord.com/users/1058604519593877586"><img width="32" height="32" src="https://cdn.simpleicons.org/discord/12b854" alt="Discord" /></a>
   &nbsp;&nbsp;
-  <a href="https://steamcommunity.com/profiles/76561199439836956/"><img width="32" height="32" src="https://cdn.simpleicons.org/steam/e5e5e5" alt="Steam" /></a>
+  <a href="https://steamcommunity.com/profiles/76561199439836956/"><img width="32" height="32" src="https://cdn.simpleicons.org/steam/00ff66" alt="Steam" /></a>
   &nbsp;&nbsp;
-  <a href="https://www.facebook.com/UV.Prioraj"><img width="32" height="32" src="https://cdn.simpleicons.org/facebook/e5e5e5" alt="Facebook" /></a>
+  <a href="https://www.facebook.com/UV.Prioraj"><img width="32" height="32" src="https://cdn.simpleicons.org/facebook/12b854" alt="Facebook" /></a>
 </div>
 
 <br>

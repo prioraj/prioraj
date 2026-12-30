@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate stealth monochrome (black & white + subtle green touch) HUD stats & activity SVGs."""
+"""Generate clean Viper HUD stats & activity SVGs with spline-eased motion (no hex clutter on data cards)."""
 
 from datetime import datetime, timezone
 import json
@@ -28,23 +28,23 @@ EXCLUDED_LANGS = {"Jupyter Notebook"}
 EXTRA_LANG_BYTES = {"C": 61748}
 
 LANG_COLORS = {
-    "Python": "#00ff66",
-    "JavaScript": "#f5f5f5",
-    "TypeScript": "#d4d4d4",
-    "PHP": "#a3a3a3",
-    "HTML": "#737373",
-    "CSS": "#525252",
-    "C": "#c7c7c7",
-    "C++": "#8c8c8c",
-    "Java": "#e5e5e5",
-    "Shell": "#b5b5b5",
+    "Python": "#5cff8a",
+    "JavaScript": "#eab308",
+    "TypeScript": "#38bdf8",
+    "PHP": "#a78bfa",
+    "HTML": "#fb923c",
+    "CSS": "#22e56b",
+    "C": "#00ff66",
+    "C++": "#f472b6",
+    "Java": "#f59e0b",
+    "Shell": "#72f29c",
 }
-DEFAULT_COLOR = "#6b7280"
+DEFAULT_COLOR = "#9ca3af"
 
 HEAT_COLORS = {
-    0: "#171717",
-    1: "#0b3b1e",
-    2: "#0e803b",
+    0: "#18241c",
+    1: "#0a3d20",
+    2: "#0c8c3f",
     3: "#1fd660",
     4: "#00ff66",
 }
@@ -152,11 +152,11 @@ def fmt(n):
 def render_server_stats(stats, updated_str):
     tiles = [
         ("COMMITS", fmt(stats["commits"]), "#00ff66"),
-        ("REPOS", fmt(stats["public_repos"]), "#f5f5f5"),
-        ("STARS", fmt(stats["stars"]), "#a3a3a3"),
-        ("PULL REQ", fmt(stats["prs"]), "#e5e5e5"),
-        ("ISSUES", fmt(stats["issues"]), "#e5e5e5"),
-        ("FOLLOWERS", fmt(stats["followers"]), "#f5f5f5"),
+        ("REPOS", fmt(stats["public_repos"]), "#5ef08e"),
+        ("STARS", fmt(stats["stars"]), "#72f29c"),
+        ("PULL REQ", fmt(stats["prs"]), "#22e56b"),
+        ("ISSUES", fmt(stats["issues"]), "#5cff8a"),
+        ("FOLLOWERS", fmt(stats["followers"]), "#f0f5f1"),
     ]
     tile_svgs = []
     for idx, (label, val, color) in enumerate(tiles):
@@ -165,18 +165,18 @@ def render_server_stats(stats, updated_str):
         x = 22 + col * 126
         y = 70 + row * 80
         # Keep KPI tiles crisp & static for effortless reading; only COMMITS gets a subtle accent glow
-        stroke = "#2c2c2c"
-        border_el = f'<rect width="116" height="68" rx="8" fill="#111111" fill-opacity="0.88" stroke="{stroke}" stroke-width="1.1"/>'
+        stroke = "#1e3326"
+        border_el = f'<rect width="116" height="68" rx="8" fill="#0e1510" fill-opacity="0.88" stroke="{stroke}" stroke-width="1.1"/>'
         if idx == 0:
             border_el = (
-                '<rect width="116" height="68" rx="8" fill="#111111" fill-opacity="0.88" stroke="#00ff66" stroke-width="1.1">'
+                '<rect width="116" height="68" rx="8" fill="#0e1510" fill-opacity="0.88" stroke="#00ff66" stroke-width="1.1">'
                 f'<animate attributeName="stroke-opacity" values="0.3;0.85;0.3" dur="4.2s" {EASE} repeatCount="indefinite"/>'
                 '</rect>'
             )
         tile_svgs.append(
             f'<g transform="translate({x},{y})">'
             f'{border_el}'
-            f'{c600.to_path(label, 58, 23, 10.5, "#a3a3a3", anchor="middle", letter_spacing=0.9)}'
+            f'{c600.to_path(label, 58, 23, 10.5, "#72f29c", anchor="middle", letter_spacing=0.9)}'
             f'{c700.to_path(val, 58, 54, 24, color, anchor="middle", letter_spacing=0.8)}'
             f"</g>"
         )
@@ -184,12 +184,12 @@ def render_server_stats(stats, updated_str):
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="412" height="270" viewBox="0 0 412 270" role="img" aria-label="Prioraj Server Stats">
   <defs>
     <linearGradient id="bgSS" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#060606"/>
-      <stop offset="100%" stop-color="#101010"/>
+      <stop offset="0%" stop-color="#070a08"/>
+      <stop offset="100%" stop-color="#0f1511"/>
     </linearGradient>
     <linearGradient id="bdSS" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#e5e5e5" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#525252" stop-opacity="0.5"/>
+      <stop offset="0%" stop-color="#00ff66" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#12b854" stop-opacity="0.55"/>
     </linearGradient>
     <clipPath id="clSS">
       <path d="M 14 1 L 398 1 L 411 14 L 411 256 L 398 269 L 14 269 L 1 256 L 1 14 Z"/>
@@ -204,7 +204,7 @@ def render_server_stats(stats, updated_str):
   </path>
 
   <polygon points="24,29 29,24 34,29 29,34" fill="#00ff66"/>
-  {c700.to_path("SERVER STATS", 42, 34, 12.8, "#f5f5f5", letter_spacing=1.5)}
+  {c700.to_path("SERVER STATS", 42, 34, 12.8, "#00ff66", letter_spacing=1.5)}
   <circle cx="326" cy="29" r="3.8" fill="#00ff66">
     <animate attributeName="opacity" values="1;0.55;1" dur="2.6s" {EASE} repeatCount="indefinite"/>
   </circle>
@@ -212,14 +212,14 @@ def render_server_stats(stats, updated_str):
     <animate attributeName="r" values="3.8;10" dur="2.6s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="0.72;0" dur="2.6s" repeatCount="indefinite"/>
   </circle>
-  <text x="338" y="33.5" fill="#d4d4d4" font-family="{MONO_FONT}" font-size="11.5" letter-spacing="0.6">LIVE</text>
-  <line x1="22" y1="52" x2="390" y2="52" stroke="#2c2c2c" stroke-width="1.2"/>
+  <text x="338" y="33.5" fill="#b8f5cc" font-family="{MONO_FONT}" font-size="11.5" letter-spacing="0.6">LIVE</text>
+  <line x1="22" y1="52" x2="390" y2="52" stroke="#1e3326" stroke-width="1.2"/>
 
   {''.join(tile_svgs)}
 
-  <line x1="22" y1="230" x2="390" y2="230" stroke="#2c2c2c" stroke-width="1"/>
-  <text x="24" y="252" fill="#9e9e9e" font-family="{MONO_FONT}" font-size="11.5" letter-spacing="0.5">@{USERNAME}  //  GITHUB</text>
-  <text x="388" y="252" text-anchor="end" fill="#9e9e9e" font-family="{MONO_FONT}" font-size="11.5">{updated_str}</text>
+  <line x1="22" y1="230" x2="390" y2="230" stroke="#1e3326" stroke-width="1"/>
+  <text x="24" y="252" fill="#94a89e" font-family="{MONO_FONT}" font-size="11.5" letter-spacing="0.5">@{USERNAME}  //  GITHUB</text>
+  <text x="388" y="252" text-anchor="end" fill="#94a89e" font-family="{MONO_FONT}" font-size="11.5">{updated_str}</text>
 </svg>
 """
 
@@ -257,14 +257,14 @@ def render_top_langs(stats, updated_str):
         legend.append(
             f'<g transform="translate({lx},{ly})">'
             f'<circle cx="6" cy="-5" r="5.5" fill="{col}"/>'
-            f'<text x="19" y="0" fill="#f5f5f5" font-family="{UI_FONT}" font-size="14.5" font-weight="500">{short}</text>'
-            f'<text x="166" y="0" text-anchor="end" fill="#d4d4d4" font-family="{MONO_FONT}" font-size="13.5">{pct:.1f}%</text>'
+            f'<text x="19" y="0" fill="#f0f5f1" font-family="{UI_FONT}" font-size="14.5" font-weight="500">{short}</text>'
+            f'<text x="166" y="0" text-anchor="end" fill="#b8f5cc" font-family="{MONO_FONT}" font-size="13.5">{pct:.1f}%</text>'
             f"</g>"
         )
 
     if not top:
         legend.append(
-            f'<text x="206" y="148" text-anchor="middle" fill="#9e9e9e" font-family="{MONO_FONT}" font-size="13">NO PUBLIC CODE YET</text>'
+            f'<text x="206" y="148" text-anchor="middle" fill="#94a89e" font-family="{MONO_FONT}" font-size="13">NO PUBLIC CODE YET</text>'
         )
 
     footer_left = f"PUBLIC + {'/'.join(added_extra)}" if added_extra else "PUBLIC CODE"
@@ -272,12 +272,12 @@ def render_top_langs(stats, updated_str):
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="412" height="270" viewBox="0 0 412 270" role="img" aria-label="Prioraj Top Languages">
   <defs>
     <linearGradient id="bgTL" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#070707"/>
-      <stop offset="100%" stop-color="#111111"/>
+      <stop offset="0%" stop-color="#080b09"/>
+      <stop offset="100%" stop-color="#111914"/>
     </linearGradient>
     <linearGradient id="bdTL" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#525252" stop-opacity="0.5"/>
-      <stop offset="100%" stop-color="#e5e5e5" stop-opacity="0.45"/>
+      <stop offset="0%" stop-color="#12b854" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.55"/>
     </linearGradient>
     <linearGradient id="barShimmer" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
@@ -295,15 +295,15 @@ def render_top_langs(stats, updated_str):
     <rect width="412" height="270" fill="url(#bgTL)"/>
   </g>
   <path d="M 14 1 L 398 1 L 411 14 L 411 256 L 398 269 L 14 269 L 1 256 L 1 14 Z" fill="none" stroke="url(#bdTL)" stroke-width="1.4"/>
-  <path d="M 1 36 L 1 14 L 14 1 L 42 1" fill="none" stroke="#d4d4d4" stroke-width="2.2" stroke-linecap="round">
+  <path d="M 1 36 L 1 14 L 14 1 L 42 1" fill="none" stroke="#12b854" stroke-width="2.2" stroke-linecap="round">
     <animate attributeName="stroke-opacity" values="0.6;1;0.6" dur="4.2s" {EASE} repeatCount="indefinite"/>
   </path>
 
-  <polygon points="24,29 29,24 34,29 29,34" fill="#00ff66"/>
-  {c700.to_path("TOP LANGUAGES", 42, 34, 12.8, "#f5f5f5", letter_spacing=1.5)}
-  <line x1="22" y1="52" x2="390" y2="52" stroke="#2c2c2c" stroke-width="1.2"/>
+  <polygon points="24,29 29,24 34,29 29,34" fill="#22e56b"/>
+  {c700.to_path("TOP LANGUAGES", 42, 34, 12.8, "#22e56b", letter_spacing=1.5)}
+  <line x1="22" y1="52" x2="390" y2="52" stroke="#1e3326" stroke-width="1.2"/>
 
-  <rect x="24" y="72" width="364" height="14" rx="7" fill="#1a1a1a"/>
+  <rect x="24" y="72" width="364" height="14" rx="7" fill="#141e17"/>
   <g clip-path="url(#barClip)">
     {''.join(segments)}
     <rect x="-100" y="72" width="96" height="14" fill="url(#barShimmer)">
@@ -313,9 +313,9 @@ def render_top_langs(stats, updated_str):
 
   {''.join(legend)}
 
-  <line x1="22" y1="230" x2="390" y2="230" stroke="#2c2c2c" stroke-width="1"/>
-  <text x="24" y="252" fill="#9e9e9e" font-family="{MONO_FONT}" font-size="11.5" letter-spacing="0.4">{footer_left} · EXCL. IPYNB</text>
-  <text x="388" y="252" text-anchor="end" fill="#9e9e9e" font-family="{MONO_FONT}" font-size="11.5">{updated_str}</text>
+  <line x1="22" y1="230" x2="390" y2="230" stroke="#1e3326" stroke-width="1"/>
+  <text x="24" y="252" fill="#94a89e" font-family="{MONO_FONT}" font-size="11.5" letter-spacing="0.4">{footer_left} · EXCL. IPYNB</text>
+  <text x="388" y="252" text-anchor="end" fill="#94a89e" font-family="{MONO_FONT}" font-size="11.5">{updated_str}</text>
 </svg>
 """
 
@@ -368,7 +368,7 @@ def render_activity_grid(stats, updated_str):
                     last_month = m_num
                     if col >= 2:
                         month_labels.append(
-                            f'<text x="{x:.1f}" y="71" fill="#b5b5b5" fill-opacity="0.95" font-family="{MONO_FONT}" font-size="11" letter-spacing="0.4">{month_names[m_num]}</text>'
+                            f'<text x="{x:.1f}" y="71" fill="#98f7b8" fill-opacity="0.95" font-family="{MONO_FONT}" font-size="11" letter-spacing="0.4">{month_names[m_num]}</text>'
                         )
         for d in days:
             wd = int(d.get("weekday", 0))
@@ -392,7 +392,7 @@ def render_activity_grid(stats, updated_str):
         for col in range(53):
             x = grid_x + col * pitch
             for wd in range(7):
-                rects.append(f'<rect x="{x:.1f}" y="{grid_y + wd * pitch:.1f}" width="{cell}" height="{cell}" rx="2.5" fill="#171717"/>')
+                rects.append(f'<rect x="{x:.1f}" y="{grid_y + wd * pitch:.1f}" width="{cell}" height="{cell}" rx="2.5" fill="#18241c"/>')
 
     legend_swatches = [
         f'<rect x="{696 + i * 16}" y="22" width="12" height="12" rx="2.5" fill="{HEAT_COLORS[i]}"/>' for i in range(5)
@@ -403,19 +403,19 @@ def render_activity_grid(stats, updated_str):
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="240" viewBox="0 0 840 240" role="img" aria-label="Prioraj Contribution Activity Grid">
   <defs>
     <linearGradient id="bgAG" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#060606"/>
-      <stop offset="55%" stop-color="#0c0c0c"/>
-      <stop offset="100%" stop-color="#111111"/>
+      <stop offset="0%" stop-color="#070908"/>
+      <stop offset="55%" stop-color="#0b0e0c"/>
+      <stop offset="100%" stop-color="#111914"/>
     </linearGradient>
     <linearGradient id="bdAG" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#e5e5e5" stop-opacity="0.45"/>
-      <stop offset="50%" stop-color="#2c2c2c" stop-opacity="0.65"/>
-      <stop offset="100%" stop-color="#525252" stop-opacity="0.5"/>
+      <stop offset="0%" stop-color="#00ff66" stop-opacity="0.6"/>
+      <stop offset="50%" stop-color="#1e3326" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#12b854" stop-opacity="0.65"/>
     </linearGradient>
     <linearGradient id="scanAG" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#00ff66" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#00ff66" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#737373" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00ff66" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#12b854" stop-opacity="0"/>
     </linearGradient>
     <clipPath id="clAG">
       <path d="M 16 1 L 824 1 L 839 16 L 839 224 L 824 239 L 16 239 L 1 224 L 1 16 Z"/>
@@ -435,13 +435,13 @@ def render_activity_grid(stats, updated_str):
   </path>
 
   <polygon points="24,29 29,24 34,29 29,34" fill="#00ff66"/>
-  {c700.to_path("ACTIVITY MATRIX", 44, 34, 13.5, "#f5f5f5", letter_spacing=1.8)}
-  {c600.to_path(f"{total_contribs} CONTRIBUTIONS", 252, 34, 12.2, "#d4d4d4", letter_spacing=1.1)}
-  <text x="686" y="33" text-anchor="end" fill="#9e9e9e" font-family="{MONO_FONT}" font-size="11">LESS</text>
+  {c700.to_path("ACTIVITY MATRIX", 44, 34, 13.5, "#00ff66", letter_spacing=1.8)}
+  {c600.to_path(f"{total_contribs} CONTRIBUTIONS", 252, 34, 12.2, "#b8f5cc", letter_spacing=1.1)}
+  <text x="686" y="33" text-anchor="end" fill="#94a89e" font-family="{MONO_FONT}" font-size="11">LESS</text>
   {''.join(legend_swatches)}
-  <text x="784" y="33" fill="#9e9e9e" font-family="{MONO_FONT}" font-size="11">MORE</text>
+  <text x="784" y="33" fill="#94a89e" font-family="{MONO_FONT}" font-size="11">MORE</text>
 
-  <line x1="24" y1="50" x2="816" y2="50" stroke="#2c2c2c" stroke-width="1.2"/>
+  <line x1="24" y1="50" x2="816" y2="50" stroke="#1e3326" stroke-width="1.2"/>
 
   {''.join(month_labels)}
   <g>{''.join(rects)}</g>
@@ -452,9 +452,9 @@ def render_activity_grid(stats, updated_str):
     </rect>
   </g>
 
-  <line x1="24" y1="198" x2="816" y2="198" stroke="#2c2c2c" stroke-width="1"/>
-  <text x="24" y="220" fill="#9e9e9e" font-family="{MONO_FONT}" font-size="12" letter-spacing="0.6">ACTIVE DAYS: {active_count}  //  AUTO-SYNCED DAILY</text>
-  <text x="816" y="220" text-anchor="end" fill="#9e9e9e" font-family="{MONO_FONT}" font-size="12">UPD {updated_str}</text>
+  <line x1="24" y1="198" x2="816" y2="198" stroke="#1e3326" stroke-width="1"/>
+  <text x="24" y="220" fill="#94a89e" font-family="{MONO_FONT}" font-size="12" letter-spacing="0.6">ACTIVE DAYS: {active_count}  //  AUTO-SYNCED DAILY</text>
+  <text x="816" y="220" text-anchor="end" fill="#94a89e" font-family="{MONO_FONT}" font-size="12">UPD {updated_str}</text>
 </svg>
 """
 

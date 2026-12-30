@@ -1,38 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="22" viewBox="0 0 840 22" role="img" aria-label="HUD divider">
   <defs>
     <linearGradient id="leftLine" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#e5e5e5" stop-opacity="0"/>
-      <stop offset="65%" stop-color="#525252" stop-opacity="0.75"/>
-      <stop offset="100%" stop-color="#d4d4d4" stop-opacity="0.95"/>
+      <stop offset="0%" stop-color="#00ff66" stop-opacity="0"/>
+      <stop offset="65%" stop-color="#22e56b" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#12b854" stop-opacity="1"/>
     </linearGradient>
     <linearGradient id="rightLine" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#d4d4d4" stop-opacity="0.95"/>
-      <stop offset="35%" stop-color="#525252" stop-opacity="0.75"/>
-      <stop offset="100%" stop-color="#e5e5e5" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#12b854" stop-opacity="1"/>
+      <stop offset="35%" stop-color="#22e56b" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#00ff66" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="pulseGreen" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#00ff66" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#00ff66" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="#00ff66" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#72f29c" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#12b854" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="nodeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00ff66"/>
+      <stop offset="100%" stop-color="#12b854"/>
     </linearGradient>
     <clipPath id="clipLeft"><rect x="0" y="8" width="402" height="6"/></clipPath>
     <clipPath id="clipRight"><rect x="438" y="8" width="402" height="6"/></clipPath>
   </defs>
-  <rect x="0" y="10" width="402" height="1.5" rx="1" fill="url(#leftLine)"/>
-  <rect x="438" y="10" width="402" height="1.5" rx="1" fill="url(#rightLine)"/>
+  <rect x="0" y="10" width="402" height="1.8" rx="1" fill="url(#leftLine)"/>
+  <rect x="438" y="10" width="402" height="1.8" rx="1" fill="url(#rightLine)"/>
+
   <g clip-path="url(#clipLeft)">
-    <rect x="402" y="9.5" width="76" height="2.4" rx="1.2" fill="url(#pulseGreen)">
-      <animate attributeName="x" values="402;-90;-90" keyTimes="0;0.38;1" dur="6.4s" calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1" repeatCount="indefinite"/>
+    <rect x="402" y="9.5" width="76" height="2.8" rx="1.4" fill="url(#pulseGreen)">
+      <animate attributeName="x" values="402;-90;-90" keyTimes="0;0.38;1" dur="5.6s" calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1" repeatCount="indefinite"/>
     </rect>
   </g>
   <g clip-path="url(#clipRight)">
-    <rect x="362" y="9.5" width="76" height="2.4" rx="1.2" fill="url(#pulseGreen)">
-      <animate attributeName="x" values="362;840;840" keyTimes="0;0.38;1" dur="6.4s" calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1" repeatCount="indefinite"/>
+    <rect x="362" y="9.5" width="76" height="2.8" rx="1.4" fill="url(#pulseGreen)">
+      <animate attributeName="x" values="362;840;840" keyTimes="0;0.38;1" dur="5.6s" calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1" repeatCount="indefinite"/>
     </rect>
   </g>
-  <polygon points="420,3 428,11 420,19 412,11" fill="#080808" stroke="#d4d4d4" stroke-width="1.5"/>
+
+  <polygon points="420,3 428,11 420,19 412,11" fill="#070908" stroke="url(#nodeGrad)" stroke-width="1.8"/>
   <circle cx="420" cy="11" r="2.2" fill="#00ff66">
     <animate attributeName="r" values="1.8;3.0;1.8" dur="3.4s" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.7;1;0.7" dur="3.4s" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.65;1;0.65" dur="3.4s" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" repeatCount="indefinite"/>
   </circle>
 </svg>
