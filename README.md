@@ -157,4 +157,4 @@
 
 <br>
 
-<p align="center"><sub><code>// coffee, late-night builds &amp; boss fights</code></sub></p>
+<p align="center"><sub><code>// happy new year 2027 · coffee, late-night builds &amp; boss fights</code></sub></p>
